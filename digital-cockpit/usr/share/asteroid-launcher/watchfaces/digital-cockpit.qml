@@ -78,7 +78,7 @@ Item {
     property string customGreen: "#26C485"
     property string customRed: "#DB5461"
     property int stepGoal: 10000
-    property int stepCount: 0
+    property int stepCount: stepsDataLoader.todayTotal
     property int hrmBpm: 0
     property bool hrmSensorActive: false
     property var hrmBpmTime: wallClock.time
@@ -125,15 +125,6 @@ Item {
 
     StepsDataLoader {
         id: stepsDataLoader
-
-        Component.onCompleted: {
-            stepsDataLoader.getTodayTotal();
-            root.stepCount = stepsDataLoader.todayTotal;
-        }
-        onDataChanged: {
-            stepsDataLoader.getTodayTotal();
-            root.stepCount = stepsDataLoader.todayTotal;
-        }
     }
 
     HrmSensor {
