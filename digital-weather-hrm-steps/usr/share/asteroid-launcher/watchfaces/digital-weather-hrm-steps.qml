@@ -28,7 +28,7 @@ Item {
     property bool hrmSensorActive: false
     property var hrmBpmTime: wallClock.time
     property bool stepSensorActive: false
-    property int steps: 0
+    property int steps: stepsDataLoader.todayTotal
     property string customRed: "#DB5461" // Indian Red
     property string customBlue: "#1E96FC" // Dodger Blue
     property bool stepsAvailable: false
@@ -59,6 +59,8 @@ Item {
         ctx.shadowBlur = root.maxSize * 0.0125;
     }
 
+    // the step count is painted into a Canvas, so a new value needs a repaint
+    onStepsChanged: stepsCanvas.requestPaint()
     anchors.fill: parent
 
     Item {
@@ -326,23 +328,7 @@ Item {
                 StepsDataLoader {
                     id: stepsDataLoader
 
-                    property int day: wallClock.time.getDate()
-
-                    onDayChanged: {
-                        stepsDataLoader.triggerDaemonRecording();
-                        stepsDataLoader.triggerDaemonRecording();
-                    }
-                    Component.onCompleted: {
-                        stepsDataLoader.getTodayTotal();
-                        root.steps = stepsDataLoader.todayTotal;
-                        stepsCanvas.requestPaint();
-                    }
-                    onDataChanged: {
-                        stepsDataLoader.getTodayTotal();
-                        root.steps = stepsDataLoader.todayTotal;
-                        root.stepsAvailable = true;
-                        stepsCanvas.requestPaint();
-                    }
+                    onDataChanged: root.stepsAvailable = true
                 }
 
                 Canvas {
@@ -479,11 +465,6 @@ Item {
                     dayOfWeekCanvas.dow = wallClock.time.toLocaleString(Qt.locale(), "dddd");
                     dateCanvas.requestPaint();
                     dayOfWeekCanvas.requestPaint();
-                    // Refresh steps after midnight — the counter resets but onDataChanged
-                    // won't fire until new steps are recorded, leaving a stale value displayed.
-                    stepsDataLoader.getTodayTotal();
-                    root.steps = stepsDataLoader.todayTotal;
-                    stepsCanvas.requestPaint();
                 }
             }
 
