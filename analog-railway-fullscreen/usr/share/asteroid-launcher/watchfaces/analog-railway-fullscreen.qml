@@ -294,7 +294,7 @@ Item {
             id: secondHand
 			visible: !displayAmbient
             property real second: 0
-
+            z: 3
             anchors.fill: parent
             renderStrategy: Canvas.Cooperative
             onPaint: {
@@ -309,26 +309,33 @@ Item {
                 ctx.fill();
                 ctx.moveTo(parent.width / 2, parent.height / 2);
                 ctx.strokeStyle = "red";
-                ctx.lineTo(parent.width / 2 + Math.cos((second - 15) / 60 * 2 * pi) * width * 0.23, parent.height / 2 + Math.sin((second - 15) / 60 * 2 * pi) * width * 0.23);
+                ctx.lineTo(parent.width / 2 + Math.cos((15) / 60 * 2 * pi) * width * 0.23, parent.height / 2 + Math.sin((15) / 60 * 2 * pi) * width * 0.23);
                 ctx.stroke();
                 ctx.closePath();
                 ctx.beginPath();
                 ctx.fillStyle = "red";
                 ctx.strokeStyle = "red";
                 ctx.lineWidth = parent.height * 0.01;
-                ctx.arc(parent.width / 2 + Math.cos((second - 15) / 60 * 2 * pi) * width * 0.28, parent.height / 2 + Math.sin((second - 15) / 60 * 2 * pi) * width * 0.28, parent.height * 0.05, 0, 2 * pi, false); // circle
+                ctx.arc(parent.width / 2 + Math.cos((15) / 60 * 2 * pi) * width * 0.28, parent.height / 2 + Math.sin((15) / 60 * 2 * pi) * width * 0.28, parent.height * 0.05, 0, 2 * pi, false); // circle
                 ctx.stroke();
                 ctx.closePath();
                 ctx.beginPath();
                 ctx.lineWidth = parent.height * 0.01;
-                ctx.moveTo(parent.width / 2 + Math.cos((second - 15) / 60 * 2 * pi) * width * 0.33, parent.height / 2 + Math.sin((second - 15) / 60 * 2 * pi) * width * 0.33); //second part of hand
-                ctx.lineTo(parent.width / 2 + Math.cos((second - 15) / 60 * 2 * pi) * width * 0.46, parent.height / 2 + Math.sin((second - 15) / 60 * 2 * pi) * width * 0.46);
+                ctx.moveTo(parent.width / 2 + Math.cos((15) / 60 * 2 * pi) * width * 0.33, parent.height / 2 + Math.sin((15) / 60 * 2 * pi) * width * 0.33); //second part of hand
+                ctx.lineTo(parent.width / 2 + Math.cos((15) / 60 * 2 * pi) * width * 0.46, parent.height / 2 + Math.sin((15) / 60 * 2 * pi) * width * 0.46);
                 ctx.stroke();
                 ctx.closePath();
+            }
+            transform: Rotation {
+                id: secondRot
+
+                origin.x: width / 2
+                origin.y: height / 2
             }
         }
         Canvas {
             id: middleBobbins
+            z:4
             anchors.fill: parent
             renderStrategy: Canvas.Cooperative
             onPaint: {
@@ -343,18 +350,40 @@ Item {
                 ctx.closePath();
             }
         }
+        Image {
+            id: logoRailway
+            z: 2
+            visible: !displayAmbient
+            source: "../watchfaces-img/bundesbahn.svg"
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.verticalCenterOffset: parent.height * -0.18
+            width: parent.width / 7.7
+            height: parent.height / 10
+        }
+        Image {
+            id: logoRailwayInvert
+            z: 2
+            visible: displayAmbient
+            source: "../watchfaces-img/bundesbahn-invert.svg"
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.verticalCenterOffset: parent.height * -0.18
+            width: parent.width / 7.7
+            height: parent.height / 10
+        }
+
+        Timer {
+            interval: 8
+            repeat: true
+            running: !displayAmbient && visible
+            onTriggered: {
+                var now = new Date();
+                secondRot.angle = (now.getSeconds() * 1000 + now.getMilliseconds()) * 6 / 1000 + 6;
+            }
+        }
 
     }
-	Image {
-		id: logoRailway
-		source: "../watchfaces-img/bundesbahn.svg"
-		anchors.horizontalCenter: parent.horizontalCenter
-		anchors.verticalCenter: parent.verticalCenter
-		anchors.verticalCenterOffset: parent.height * -0.18
-		width: parent.width / 7.7
-		height: parent.height / 10
-	}
-
 
     Connections {
         function onTimeChanged() {
