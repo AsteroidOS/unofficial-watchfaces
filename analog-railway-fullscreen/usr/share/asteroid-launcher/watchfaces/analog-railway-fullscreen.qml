@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Image Credit Wikimedia Commons https://commons.wikimedia.org/wiki/File:Deutsche_Bundesbahn.svg
 // SPDX-FileCopyrightText: 2026 lilywho <github.com/lillywho>
 // SPDX-FileCopyrightText: 2018 Timo Könnecke <github.com/moWerk>
 // SPDX-FileCopyrightText: 2017 Mario Kicherer <dev@kicherer.org>
@@ -19,7 +20,8 @@ Item {
     property real radian: 0.01745
     property real maxSize: Math.min(width, height)
     property real pi: 3.14159 //let's not calculate that at every op, on a smartwatch with limited battery life
-
+	property real myBlack: Qt.rgba(0, 0, 0, 1)
+	property string imgPath: "../watchfaces-img/analog-railway-fullscreen-"
     anchors.fill: parent
     Component.onCompleted: {
         var hour = wallClock.time.getHours();
@@ -43,6 +45,7 @@ Item {
 
         // background circle — static, paints once only
         Canvas {
+			visible: !displayAmbient
             anchors.fill: parent
             antialiasing: true
             renderStrategy: Canvas.Cooperative
@@ -63,6 +66,7 @@ Item {
 
         // hour strokes — static, paints once only
         Canvas {
+			visible: !displayAmbient
             anchors.fill: parent
             renderStrategy: Canvas.Cooperative
             onPaint: {
@@ -82,6 +86,7 @@ Item {
 
         // 5min strokes — static, paints once only
         Canvas {
+			visible: !displayAmbient
             anchors.fill: parent
             renderStrategy: Canvas.Cooperative
             onPaint: {
@@ -101,6 +106,7 @@ Item {
 
         // minute strokes — static, paints once only
         Canvas {
+			visible: !displayAmbient
             anchors.fill: parent
             renderStrategy: Canvas.Cooperative
             onPaint: {
@@ -120,12 +126,74 @@ Item {
             }
         }
 
+        // ambient hour strokes — static, paints once only
+        Canvas {
+			visible: displayAmbient
+			anchors.fill: parent
+			renderStrategy: Canvas.Cooperative
+			onPaint: {
+				var ctx = getContext("2d");
+				ctx.lineWidth = parent.width * 0.034;
+				ctx.strokeStyle = "white";
+				ctx.translate(parent.width / 2, parent.height / 2);
+				for (var i = 0; i < 4; i++) {
+					ctx.beginPath();
+					ctx.moveTo(0, height * 0.35);
+					ctx.lineTo(0, height);
+					ctx.stroke();
+					ctx.rotate(pi / 2);
+				}
+			}
+		}
+
+		// ambient 5min strokes — static, paints once only
+		Canvas {
+			visible: displayAmbient
+			anchors.fill: parent
+			renderStrategy: Canvas.Cooperative
+			onPaint: {
+				var ctx = getContext("2d");
+				ctx.lineWidth = parent.width * 0.034;
+				ctx.strokeStyle = "white";
+				ctx.translate(parent.width / 2, parent.height / 2);
+				for (var i = 0; i < 12; i++) {
+					ctx.beginPath();
+					ctx.moveTo(0, height);
+					ctx.lineTo(0, height * 0.4);
+					ctx.stroke();
+					ctx.rotate(pi / 6);
+				}
+			}
+		}
+
+		// ambient minute strokes — static, paints once only
+		Canvas {
+			visible: displayAmbient
+			anchors.fill: parent
+			renderStrategy: Canvas.Cooperative
+			onPaint: {
+				var ctx = getContext("2d");
+				ctx.lineWidth = parent.width * 0.02;
+				ctx.strokeStyle = "white";
+				ctx.translate(parent.width / 2, parent.height / 2);
+				for (var i = 0; i < 60; i++) {
+					if ((i % 5) !== 0) {
+						ctx.beginPath();
+						ctx.moveTo(0, height);
+						ctx.lineTo(0, height * 0.45);
+						ctx.stroke();
+					}
+					ctx.rotate(pi / 30);
+				}
+			}
+		}
+
         Canvas {
             id: hourHand
 
             property real hour: 0
             property real minute: 0
-
+			visible: !displayAmbient
             anchors.fill: parent
             renderStrategy: Canvas.Cooperative
             onPaint: {
@@ -136,7 +204,7 @@ Item {
                 ctx.shadowOffsetY = 2;
                 ctx.shadowBlur = 2;
 				ctx.beginPath();
-				ctx.fillStyle = Qt.rgba(0, 0, 0, 1);
+				ctx.fillStyle = myBlack;
 				ctx.lineWidth = parent.height * 0.05;
 				ctx.moveTo(parent.width / 2, parent.height / 2);
 				ctx.lineTo(parent.width / 2 + Math.cos((hour - 15) / 60 * 2 * pi) * width * 0.25, parent.height / 2 + Math.sin((hour - 15) / 60 * 2 * pi) * width * 0.25);
@@ -147,7 +215,7 @@ Item {
 
         Canvas {
             id: minuteHand
-
+			visible: !displayAmbient
             property real minute: 0
 
             anchors.fill: parent
@@ -161,7 +229,7 @@ Item {
                 ctx.shadowOffsetY = 1;
                 ctx.shadowBlur = 2;
                 ctx.beginPath();
-                ctx.fillStyle = Qt.rgba(0, 0, 0, 1);
+                ctx.fillStyle = myBlack;
 				ctx.lineWidth = parent.height * 0.03;
 				ctx.moveTo(parent.width / 2, parent.height / 2);
                 ctx.lineTo(parent.width / 2 + Math.cos((minute - 15) / 60 * 2 * pi) * width * 0.46, parent.height / 2 + Math.sin((minute - 15) / 60 * 2 * pi) * width * 0.46);
@@ -171,8 +239,60 @@ Item {
         }
 
         Canvas {
-            id: secondHand
+			id: hourHandAmbient
+			visible: displayAmbient
+			property real hour: 0
+			property real minute: 0
 
+			anchors.fill: parent
+			renderStrategy: Canvas.Cooperative
+			onPaint: {
+				var ctx = getContext("2d");
+				ctx.reset();
+				ctx.shadowColor = Qt.rgba(0, 0, 0, 0.5);
+				ctx.shadowOffsetX = 2;
+				ctx.shadowOffsetY = 2;
+				ctx.shadowBlur = 2;
+				ctx.beginPath();
+				ctx.fillStyle = "white";
+				ctx.strokeStyle = "white";
+				ctx.lineWidth = parent.height * 0.05;
+				ctx.moveTo(parent.width / 2, parent.height / 2);
+				ctx.lineTo(parent.width / 2 + Math.cos((hour - 15) / 60 * 2 * pi) * width * 0.25, parent.height / 2 + Math.sin((hour - 15) / 60 * 2 * pi) * width * 0.25);
+				ctx.stroke();
+				ctx.closePath();
+			}
+		}
+
+		Canvas {
+			id: minuteHandAmbient
+
+			property real minute: 0
+			visible: displayAmbient
+			anchors.fill: parent
+			renderStrategy: Canvas.Cooperative
+			onPaint: {
+				var ctx = getContext("2d");
+				ctx.reset();
+
+				ctx.shadowColor = Qt.rgba(0, 0, 0, 0.5);
+				ctx.shadowOffsetX = 1;
+				ctx.shadowOffsetY = 1;
+				ctx.shadowBlur = 2;
+				ctx.beginPath();
+				ctx.fillStyle = "white";
+				ctx.strokeStyle = "white";
+				ctx.lineWidth = parent.height * 0.03;
+				ctx.moveTo(parent.width / 2, parent.height / 2);
+				ctx.lineTo(parent.width / 2 + Math.cos((minute - 15) / 60 * 2 * pi) * width * 0.46, parent.height / 2 + Math.sin((minute - 15) / 60 * 2 * pi) * width * 0.46);
+				ctx.stroke();
+				ctx.closePath();
+			}
+		}
+
+        Canvas {
+            id: secondHand
+			visible: !displayAmbient
             property real second: 0
 
             anchors.fill: parent
@@ -215,7 +335,7 @@ Item {
                 var ctx = getContext("2d");
                 ctx.reset();
                 ctx.lineWidth = parent.height * 0.01;
-                ctx.fillStyle = "black";
+                ctx.fillStyle = myBlack;
                 ctx.beginPath();
                     ctx.arc(parent.width / 2, parent.height / 2, parent.height * 0.04, 0, 6 * pi, false);
                     ctx.stroke();
@@ -225,6 +345,16 @@ Item {
         }
 
     }
+	Image {
+		id: logoRailway
+		source: "../watchfaces-img/bundesbahn.svg"
+		anchors.horizontalCenter: parent.horizontalCenter
+		anchors.verticalCenter: parent.verticalCenter
+		anchors.verticalCenterOffset: parent.height * -0.18
+		width: parent.width / 7.7
+		height: parent.height / 10
+	}
+
 
     Connections {
         function onTimeChanged() {
@@ -234,17 +364,27 @@ Item {
             var hour = wallClock.time.getHours();
             var minute = wallClock.time.getMinutes();
             var second = wallClock.time.getSeconds();
-            if (secondHand.second !== second) {
-                secondHand.second = second;
-                secondHand.requestPaint();
-            }
-            if (minuteHand.minute !== minute) {
-                minuteHand.minute = minute;
-                hourHand.minute = minute;
-                minuteHand.requestPaint();
-                hourHand.hour = hour;
-                hourHand.requestPaint();
-            }
+
+
+
+			if (secondHand.second !== second) {
+				secondHand.second = second;
+				secondHand.requestPaint();
+			}
+			if (minuteHand.minute !== minute) {
+				minuteHand.minute = minute;
+				hourHand.minute = minute;
+				minuteHand.requestPaint();
+				hourHand.hour = hour;
+				hourHand.requestPaint();
+			}
+			if (minuteHandAmbient.minute !== minute) {
+				minuteHandAmbient.minute = minute;
+				hourHandAmbient.minute = minute;
+				minuteHandAmbient.requestPaint();
+				hourHandAmbient.hour = hour;
+				hourHandAmbient.requestPaint();
+			}
         }
 
         target: wallClock
