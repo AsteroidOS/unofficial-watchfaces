@@ -111,14 +111,13 @@ Item {
 
     }
 
-    // +6 offset preserved from original to align SVG artwork
     Timer {
         interval: 16
         repeat: true
         running: !displayAmbient && visible
         onTriggered: {
             var now = new Date();
-            secondRot.angle = (now.getSeconds() * 1000 + now.getMilliseconds()) * 6 / 1000 + 6;
+            secondRot.angle = (now.getSeconds() * 1000 + now.getMilliseconds()) * 6 / 1000;
         }
     }
 
