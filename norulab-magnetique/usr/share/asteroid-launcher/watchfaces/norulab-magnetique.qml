@@ -1,39 +1,50 @@
 // Copyright (c) 2026 Norulab
 // SPDX-License-Identifier: MIT
-import QtQuick 2.15
+import QtQuick
+import QtQuick.Shapes
 
 Item {
     id: face
-
+    anchors.fill: parent
+    clip: true
     readonly property bool idle: displayAmbient
     readonly property date instant: wallClock.time
     readonly property bool ampm: use12H.value
+    readonly property int m: instant.getMinutes()
+    readonly property int hr: instant.getHours()
+    readonly property int h: ampm ? (hr % 12 || 12) : hr
+    readonly property string hoursText: two(h)
+    readonly property string minutesText: two(m)
+    readonly property string timeText: hoursText + ":" + minutesText
+    readonly property string dateText: two(instant.getDate()) + " / " + two(instant.getMonth() + 1)
     property real phase: 1
-
-    anchors.fill: parent
+    readonly property real q: Math.sin(Math.PI * phase)
+    // The launcher owns the wallpaper. Long press opts in to the original studio artwork.
+    property bool artworkEnabled: false
+    function two(x) {
+        return ("0" + x).slice(-2);
+    }
+    function ink(value) {
+        if (artworkEnabled || idle)
+            return value;
+        let col = Qt.color(value);
+        let luminance = 0.2126 * col.r + 0.7152 * col.g + 0.0722 * col.b;
+        return luminance < 0.58 ? Qt.rgba(col.r * 0.35 + 0.65, col.g * 0.35 + 0.65, col.b * 0.35 + 0.65, col.a) : col;
+    }
     onIdleChanged: {
         wake.stop();
         phase = 1;
         if (!idle && visible)
             wake.restart();
-
-        dial.requestPaint();
     }
-    onPhaseChanged: dial.requestPaint()
-    onInstantChanged: dial.requestPaint()
-    onAmpmChanged: dial.requestPaint()
     onVisibleChanged: {
         if (!visible) {
             wake.stop();
             phase = 1;
-        } else {
-            dial.requestPaint();
         }
     }
-
     NumberAnimation {
         id: wake
-
         target: face
         property: "phase"
         from: 0
@@ -41,91 +52,181 @@ Item {
         duration: 1100
         easing.type: Easing.OutQuad
     }
-
+    component DialLine: Item {
+        property real x1: 0
+        property real y1: 0
+        property real x2: 0
+        property real y2: 0
+        property color stroke: "white"
+        property real weight: 1
+        x: x1
+        y: y1
+        rotation: Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI
+        transformOrigin: Item.TopLeft
+        Rectangle {
+            visible: !face.artworkEnabled && !face.idle && parent.weight >= 4
+            x: -1
+            y: -(parent.weight + 2.4) / 2
+            width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1) + 2
+            height: parent.weight + 2.4
+            color: "#aa15202a"
+            antialiasing: true
+        }
+        Rectangle {
+            y: -parent.weight / 2
+            width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1)
+            height: parent.weight
+            color: parent.stroke
+            antialiasing: true
+        }
+    }
+    component DialCircle: Rectangle {
+        property real cx: 0
+        property real cy: 0
+        property real r: 0
+        property color paint: "white"
+        property real weight: 0
+        x: cx - r
+        y: cy - r
+        width: 2 * r
+        height: width
+        radius: r
+        color: weight > 0 ? "transparent" : paint
+        border.width: weight > 0 ? weight : (!face.artworkEnabled && !face.idle ? 1.2 : 0)
+        border.color: weight > 0 ? paint : "#aa16202b"
+        antialiasing: true
+    }
+    component DialText: Item {
+        id: label
+        property string value: ""
+        property real cx: 0
+        property real cy: 0
+        property real px: 20
+        property color paint: "white"
+        property real limit: 345
+        property bool contrast: !face.artworkEnabled && !face.idle
+        x: cx
+        y: cy
+        // A small translucent contrast plate keeps digits readable on bright and busy wallpapers.
+        Rectangle {
+            visible: label.contrast
+            width: Math.min(label.limit, glyph.width) + Math.max(4, label.px * 0.12)
+            height: label.px * 0.90
+            x: -width / 2
+            y: -label.px * 0.65
+            radius: Math.max(3, label.px * 0.07)
+            color: "#a4131c25"
+        }
+        Text {
+            id: glyph
+            x: -width / 2
+            y: -height / 2 - label.px * 0.21
+            text: label.value
+            color: label.contrast ? face.ink(label.paint) : label.paint
+            font.pixelSize: label.px
+            font.bold: true
+            style: label.contrast ? Text.Outline : Text.Normal
+            styleColor: "#161616"
+            transform: Scale {
+                origin.x: glyph.width / 2
+                xScale: Math.min(1, label.limit / Math.max(1, glyph.width))
+            }
+        }
+    }
+    readonly property var dotDigits: ["755557", "262227", "717447", "717117", "557111", "747117", "747557", "711111", "757557", "757117"]
     Rectangle {
         anchors.fill: parent
+        visible: face.artworkEnabled
         color: face.idle ? "#000000" : "#efe9d4"
     }
-
-    Canvas {
-        id: dial
-
-        property var c
-        readonly property real pi: Math.PI
-
-        function two(x) {
-            return ("0" + x).slice(-2);
-        }
-
-        function line(x, y, u, v, k, w) {
-            c.strokeStyle = k;
-            c.lineWidth = w;
-            c.beginPath();
-            c.moveTo(x, y);
-            c.lineTo(u, v);
-            c.stroke();
-        }
-
-        function circ(x, y, r, k, w) {
-            c.beginPath();
-            c.arc(x, y, r, 0, 2 * pi, false);
-            if (w) {
-                c.strokeStyle = k;
-                c.lineWidth = w;
-                c.stroke();
-            } else {
-                c.fillStyle = k;
-                c.fill();
-            }
-        }
-
-        function txt(s, x, y, size, k, max) {
-            c.font = "bold " + size + "px sans-serif";
-            c.textAlign = "center";
-            c.textBaseline = "middle";
-            c.fillStyle = k;
-            c.save();
-            c.translate(x, y);
-            c.scale(Math.min(1, (max || 345) / Math.max(1, c.measureText(s).width)), 1);
-            c.fillText(s, 0, 0);
-            c.restore();
-        }
-
+    Item {
         anchors.centerIn: parent
-        width: Math.min(parent.width, parent.height)
-        height: width
-        onPaint: {
-            c = getContext("2d");
-            c.reset();
-            c.clearRect(0, 0, width, height);
-            c.scale(width / 400, height / 400);
-            var d = face.instant, m = d.getMinutes(), hr = d.getHours(), h = face.ampm ? (hr % 12 || 12) : hr;
-            var H = two(h), M = two(m), time = H + ":" + M, date = two(d.getDate()) + " / " + two(d.getMonth() + 1);
-            var p = face.phase, q = Math.sin(Math.PI * p), a = face.idle, i, j, x, y, r, t;
-            if (a) {
-                c.translate((m % 3 - 1) * 4, (Math.floor(m / 3) % 3 - 1) * 4);
-                txt(time, 200, 195, 65, "#d3d8e0", 260);
-                line(132, 248, 268, 248, "#303439", 2);
-                circ(132 + 136 * m / 59, 248, 3, "#ff7231");
-                return ;
+        width: 400
+        height: 400
+        scale: Math.min(face.width, face.height) / 400
+        Item {
+            visible: !face.idle
+            // The digit tiles animate their native local scale; no dial repaint.
+            Repeater {
+                model: 72
+                delegate: Item {
+                    x: 200 + (colIndex - 3) * 28
+                    y: 200 + (rowIndex - 6.5) * 22
+                    required property int index
+                    readonly property int rowIndex: Math.floor(index / 6) + (index >= 36 ? 2 : 0)
+                    readonly property int colIndex: index % 6 + (index % 6 >= 3 ? 1 : 0)
+                    readonly property int bit: Number(face.dotDigits[Number((face.hoursText + face.minutesText)[(rowIndex > 6 ? 2 : 0) + (colIndex > 3 ? 1 : 0)])][rowIndex % 8]) & (4 >> (colIndex % 4))
+                    DialCircle {
+                        cx: 0
+                        cy: 0
+                        r: 10
+                        paint: "#cfc9b5"
+                        weight: 0
+                        opacity: face.artworkEnabled ? 1 : 0.65
+                    }
+                    DialCircle {
+                        cx: 0
+                        cy: 0
+                        r: 9
+                        paint: face.artworkEnabled ? (bit ? (rowIndex < 6 ? "#182c32" : "#f25722") : "#e5dfcb") : (bit ? (rowIndex < 6 ? "#c2ffed" : "#ff7b37") : "#34434a")
+                        weight: 0
+                        transform: Scale {
+                            origin.x: 9
+                            origin.y: 9
+                            yScale: Math.max(0.09, Math.abs(Math.cos(Math.PI * Math.min(1, Math.max(0, 2 * face.phase - (rowIndex + colIndex) / 20)))))
+                        }
+                    }
+                }
             }
-            var dots = ["755557", "262227", "717447", "717117", "557111", "747117", "747557", "711111", "757557", "757117"];
-            for (var i = 0; i < 14; i++) for (var j = 0; j < 7; j++) {
-                if (i === 6 || i === 7 || j === 3)
-                    continue;
-
-                var bit = Number(dots[Number((H + M)[(i > 6 ? 2 : 0) + (j > 3 ? 1 : 0)])][i % 8]) & (4 >> (j % 4));
-                x = 200 + (j - 3) * 28;
-                y = 200 + (i - 6.5) * 22;
-                circ(x, y, 10, "#cfc9b5");
-                c.save();
-                c.translate(x, y);
-                c.scale(1, Math.max(0.09, Math.abs(Math.cos(pi * Math.min(1, Math.max(0, 2 * p - (i + j) / 20))))));
-                circ(0, 0, 9, bit ? (i < 6 ? "#182c32" : "#f25722") : "#e5dfcb");
-                c.restore();
+            DialText {
+                value: face.dateText
+                cx: 200
+                cy: 200
+                px: 19
+                paint: "#233237"
+                limit: 345
             }
-            txt(date, 200, 200, 19, "#233237");
+        }
+        Item {
+            visible: face.idle
+            x: (face.m % 3 - 1) * 4
+            y: (Math.floor(face.m / 3) % 3 - 1) * 4
+            DialText {
+                value: face.timeText
+                cx: 200
+                cy: 195
+                px: 65
+                paint: "#d3d8e0"
+                limit: 260
+            }
+            DialLine {
+                x1: 132
+                y1: 248
+                x2: 268
+                y2: 248
+                stroke: "#303439"
+                weight: 2
+            }
+            DialCircle {
+                cx: 132 + 136 * face.m / 59
+                cy: 248
+                r: 3
+                paint: "#ff7231"
+                weight: 0
+            }
         }
     }
-
+    MouseArea {
+        anchors.fill: parent
+        enabled: !face.idle
+        preventStealing: false
+        propagateComposedEvents: true
+        onClicked: mouse => {
+            mouse.accepted = false;
+        }
+        onDoubleClicked: mouse => {
+            mouse.accepted = false;
+        }
+        onPressAndHold: face.artworkEnabled = !face.artworkEnabled
+    }
 }

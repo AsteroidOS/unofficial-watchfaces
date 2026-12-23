@@ -1,39 +1,50 @@
 // Copyright (c) 2026 Norulab
 // SPDX-License-Identifier: MIT
-import QtQuick 2.15
+import QtQuick
+import QtQuick.Shapes
 
 Item {
     id: face
-
+    anchors.fill: parent
+    clip: true
     readonly property bool idle: displayAmbient
     readonly property date instant: wallClock.time
     readonly property bool ampm: use12H.value
+    readonly property int m: instant.getMinutes()
+    readonly property int hr: instant.getHours()
+    readonly property int h: ampm ? (hr % 12 || 12) : hr
+    readonly property string hoursText: two(h)
+    readonly property string minutesText: two(m)
+    readonly property string timeText: hoursText + ":" + minutesText
+    readonly property string dateText: two(instant.getDate()) + " / " + two(instant.getMonth() + 1)
     property real phase: 1
-
-    anchors.fill: parent
+    readonly property real q: Math.sin(Math.PI * phase)
+    // The launcher owns the wallpaper. Long press opts in to the original studio artwork.
+    property bool artworkEnabled: false
+    function two(x) {
+        return ("0" + x).slice(-2);
+    }
+    function ink(value) {
+        if (artworkEnabled || idle)
+            return value;
+        let col = Qt.color(value);
+        let luminance = 0.2126 * col.r + 0.7152 * col.g + 0.0722 * col.b;
+        return luminance < 0.58 ? Qt.rgba(col.r * 0.35 + 0.65, col.g * 0.35 + 0.65, col.b * 0.35 + 0.65, col.a) : col;
+    }
     onIdleChanged: {
         wake.stop();
         phase = 1;
         if (!idle && visible)
             wake.restart();
-
-        dial.requestPaint();
     }
-    onPhaseChanged: dial.requestPaint()
-    onInstantChanged: dial.requestPaint()
-    onAmpmChanged: dial.requestPaint()
     onVisibleChanged: {
         if (!visible) {
             wake.stop();
             phase = 1;
-        } else {
-            dial.requestPaint();
         }
     }
-
     NumberAnimation {
         id: wake
-
         target: face
         property: "phase"
         from: 0
@@ -41,128 +52,322 @@ Item {
         duration: 1100
         easing.type: Easing.OutQuad
     }
-
+    component DialLine: Item {
+        property real x1: 0
+        property real y1: 0
+        property real x2: 0
+        property real y2: 0
+        property color stroke: "white"
+        property real weight: 1
+        x: x1
+        y: y1
+        rotation: Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI
+        transformOrigin: Item.TopLeft
+        Rectangle {
+            visible: !face.artworkEnabled && !face.idle && parent.weight >= 4
+            x: -1
+            y: -(parent.weight + 2.4) / 2
+            width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1) + 2
+            height: parent.weight + 2.4
+            color: "#aa15202a"
+            antialiasing: true
+        }
+        Rectangle {
+            y: -parent.weight / 2
+            width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1)
+            height: parent.weight
+            color: parent.stroke
+            antialiasing: true
+        }
+    }
+    component DialCircle: Rectangle {
+        property real cx: 0
+        property real cy: 0
+        property real r: 0
+        property color paint: "white"
+        property real weight: 0
+        x: cx - r
+        y: cy - r
+        width: 2 * r
+        height: width
+        radius: r
+        color: weight > 0 ? "transparent" : paint
+        border.width: weight > 0 ? weight : (!face.artworkEnabled && !face.idle ? 1.2 : 0)
+        border.color: weight > 0 ? paint : "#aa16202b"
+        antialiasing: true
+    }
+    component DialText: Item {
+        id: label
+        property string value: ""
+        property real cx: 0
+        property real cy: 0
+        property real px: 20
+        property color paint: "white"
+        property real limit: 345
+        property bool contrast: !face.artworkEnabled && !face.idle
+        x: cx
+        y: cy
+        // A small translucent contrast plate keeps digits readable on bright and busy wallpapers.
+        Rectangle {
+            visible: label.contrast
+            width: Math.min(label.limit, glyph.width) + Math.max(4, label.px * 0.12)
+            height: label.px * 0.90
+            x: -width / 2
+            y: -label.px * 0.65
+            radius: Math.max(3, label.px * 0.07)
+            color: "#a4131c25"
+        }
+        Text {
+            id: glyph
+            x: -width / 2
+            y: -height / 2 - label.px * 0.21
+            text: label.value
+            color: label.contrast ? face.ink(label.paint) : label.paint
+            font.pixelSize: label.px
+            font.bold: true
+            style: label.contrast ? Text.Outline : Text.Normal
+            styleColor: "#161616"
+            transform: Scale {
+                origin.x: glyph.width / 2
+                xScale: Math.min(1, label.limit / Math.max(1, glyph.width))
+            }
+        }
+    }
     Rectangle {
         anchors.fill: parent
+        visible: face.artworkEnabled
         color: face.idle ? "#000000" : "#071a34"
     }
-
-    Canvas {
-        id: dial
-
-        property var c
-        readonly property real pi: Math.PI
-
-        function two(x) {
-            return ("0" + x).slice(-2);
-        }
-
-        function line(x, y, u, v, k, w) {
-            c.strokeStyle = k;
-            c.lineWidth = w;
-            c.beginPath();
-            c.moveTo(x, y);
-            c.lineTo(u, v);
-            c.stroke();
-        }
-
-        function circ(x, y, r, k, w) {
-            c.beginPath();
-            c.arc(x, y, r, 0, 2 * pi, false);
-            if (w) {
-                c.strokeStyle = k;
-                c.lineWidth = w;
-                c.stroke();
-            } else {
-                c.fillStyle = k;
-                c.fill();
-            }
-        }
-
-        function poly(xy, k) {
-            c.beginPath();
-            c.moveTo(xy[0], xy[1]);
-            for (var n = 2; n < xy.length; n += 2) c.lineTo(xy[n], xy[n + 1])
-            c.closePath();
-            c.fillStyle = k;
-            c.fill();
-        }
-
-        function txt(s, x, y, size, k, max) {
-            c.font = "bold " + size + "px sans-serif";
-            c.textAlign = "center";
-            c.textBaseline = "middle";
-            c.fillStyle = k;
-            c.save();
-            c.translate(x, y);
-            c.scale(Math.min(1, (max || 345) / Math.max(1, c.measureText(s).width)), 1);
-            c.fillText(s, 0, 0);
-            c.restore();
-        }
-
-        function grad(y, z, top, bottom) {
-            var g = c.createLinearGradient(0, y, 0, z);
-            g.addColorStop(0, top);
-            g.addColorStop(1, bottom);
-            return g;
-        }
-
-        function hand(angle, len, w, k) {
-            var b = angle * pi / 180;
-            line(200 - 13 * Math.sin(b), 200 + 13 * Math.cos(b), 200 + len * Math.sin(b), 200 - len * Math.cos(b), k, w);
-        }
-
-        function ticks(k) {
-            for (var n = 0; n < 60; n++) {
-                var b = n * pi / 30, l = n % 5 ? 180 : 169;
-                line(200 + 188 * Math.sin(b), 200 - 188 * Math.cos(b), 200 + l * Math.sin(b), 200 - l * Math.cos(b), k, n % 5 ? 1 : 4);
-            }
-        }
-
+    Item {
         anchors.centerIn: parent
-        width: Math.min(parent.width, parent.height)
-        height: width
-        onPaint: {
-            c = getContext("2d");
-            c.reset();
-            c.clearRect(0, 0, width, height);
-            c.scale(width / 400, height / 400);
-            var d = face.instant, m = d.getMinutes(), hr = d.getHours(), h = face.ampm ? (hr % 12 || 12) : hr;
-            var H = two(h), M = two(m), time = H + ":" + M, date = two(d.getDate()) + " / " + two(d.getMonth() + 1);
-            var p = face.phase, q = Math.sin(Math.PI * p), a = face.idle, i, j, x, y, r, t;
-            if (a) {
-                c.translate((m % 3 - 1) * 4, (Math.floor(m / 3) % 3 - 1) * 4);
-                hand(h * 30 + m * 0.5, 105, 6, "#d6dbe2");
-                hand(m * 6, 138, 4, "#f0ddba");
-                circ(200, 200, 6, "#d6dbe2");
-                for (var i = 0; i < 4; i++) circ(200 + 158 * Math.sin(i * pi / 2), 200 - 158 * Math.cos(i * pi / 2), 3, "#a6a6a6")
-                return ;
+        width: 400
+        height: 400
+        scale: Math.min(face.width, face.height) / 400
+        Item {
+            visible: !face.idle
+            Item {
+                visible: face.artworkEnabled
+                Rectangle {
+                    x: 8
+                    y: 8
+                    width: 384
+                    height: 384
+                    radius: 192
+                    gradient: Gradient {
+                        GradientStop {
+                            position: 0
+                            color: "#0f3451"
+                        }
+                        GradientStop {
+                            position: 1
+                            color: "#020d22"
+                        }
+                    }
+                }
             }
-            circ(200, 200, 192, grad(0, 400, "#0f3451", "#020d22"));
-            ticks("#d7bc96");
-            for (var i = 0; i < 4; i++) {
-                c.save();
-                c.translate(200, 200);
-                c.rotate((i + 0.5) * pi / 2);
-                poly([-20, -171, 20, -171, 7, -51, -7, -51], grad(-176, -51, "#be815c", "#ffe2a8"));
-                circ(0, -153, 9, "#704031");
-                circ(0, -153, 6, "#b0154c");
-                c.restore();
+            Repeater {
+                model: 60
+                delegate: Item {
+
+                    required property int index
+                    DialLine {
+                        x1: 200 + 188 * Math.sin(index * Math.PI / 30)
+                        y1: 200 - 188 * Math.cos(index * Math.PI / 30)
+                        x2: 200 + (index % 5 ? 180 : 169) * Math.sin(index * Math.PI / 30)
+                        y2: 200 - (index % 5 ? 180 : 169) * Math.cos(index * Math.PI / 30)
+                        stroke: face.ink("#d7bc96")
+                        weight: index % 5 ? 1 : 4
+                    }
+                }
             }
-            circ(200, 200, 62, "#07162f");
-            circ(200, 200, 62, "#ccaa80", 3);
-            circ(200, 295, 49, "#0d2134");
-            circ(200, 295, 46, "#fbdf9b", 3);
-            for (var i = 0; i < 3; i++) {
-                t = i * 2 * pi / 3 + Math.sin(6 * pi * p) * (1 - p);
-                line(200, 295, 200 + 40 * Math.sin(t), 295 + 40 * Math.cos(t), "#d8a574", 6);
+            Repeater {
+                model: 4
+                delegate: Item {
+
+                    required property int index
+                    Item {
+                        x: 200
+                        y: 200
+                        rotation: (index + 0.5) * 90
+                        transformOrigin: Item.TopLeft
+                        Shape {
+
+                            ShapePath {
+                                strokeWidth: -1
+                                fillGradient: LinearGradient {
+                                    x1: 0
+                                    y1: -176
+                                    x2: 0
+                                    y2: -51
+                                    GradientStop {
+                                        position: 0
+                                        color: "#be815c"
+                                    }
+                                    GradientStop {
+                                        position: 1
+                                        color: "#ffe2a8"
+                                    }
+                                }
+                                PathSvg {
+                                    path: "M -20,-171 L 20,-171 L 7,-51 L -7,-51 Z"
+                                }
+                            }
+                        }
+                        DialCircle {
+                            cx: 0
+                            cy: -153
+                            r: 9
+                            paint: "#704031"
+                            weight: 0
+                        }
+                        DialCircle {
+                            cx: 0
+                            cy: -153
+                            r: 6
+                            paint: "#b0154c"
+                            weight: 0
+                        }
+                    }
+                }
             }
-            circ(200, 295, 7, "#da4562");
-            txt(date, 200, 102, 17, "#ffe7c0");
-            hand(h * 30 + m * 0.5, 113, 11, "#efcf92");
-            hand(m * 6, 151, 6, "#d9faff");
-            circ(200, 200, 9, "#aa855d");
+            DialCircle {
+                cx: 200
+                cy: 200
+                r: 62
+                paint: "#07162f"
+                weight: 0
+                visible: face.artworkEnabled
+            }
+            DialCircle {
+                cx: 200
+                cy: 200
+                r: 62
+                paint: "#ccaa80"
+                weight: 3
+            }
+            DialCircle {
+                cx: 200
+                cy: 295
+                r: 49
+                paint: "#0d2134"
+                weight: 0
+                visible: face.artworkEnabled
+            }
+            DialCircle {
+                cx: 200
+                cy: 295
+                r: 46
+                paint: "#fbdf9b"
+                weight: 3
+            }
+            Repeater {
+                model: 3
+                delegate: Item {
+
+                    required property int index
+                    DialLine {
+                        x1: 200
+                        y1: 295
+                        x2: 200 + 40 * Math.sin(index * 2 * Math.PI / 3 + Math.sin(6 * Math.PI * face.phase) * (1 - face.phase))
+                        y2: 295 + 40 * Math.cos(index * 2 * Math.PI / 3 + Math.sin(6 * Math.PI * face.phase) * (1 - face.phase))
+                        stroke: "#d8a574"
+                        weight: 6
+                    }
+                }
+            }
+            DialCircle {
+                cx: 200
+                cy: 295
+                r: 7
+                paint: "#da4562"
+                weight: 0
+            }
+            DialText {
+                value: face.dateText
+                cx: 200
+                cy: 102
+                px: 17
+                paint: "#ffe7c0"
+                limit: 345
+            }
+            DialLine {
+                x1: 200 - 13 * Math.sin((face.h * 30 + face.m * 0.5) * Math.PI / 180)
+                y1: 200 + 13 * Math.cos((face.h * 30 + face.m * 0.5) * Math.PI / 180)
+                x2: 200 + 113 * Math.sin((face.h * 30 + face.m * 0.5) * Math.PI / 180)
+                y2: 200 - 113 * Math.cos((face.h * 30 + face.m * 0.5) * Math.PI / 180)
+                stroke: face.ink("#efcf92")
+                weight: 11
+            }
+            DialLine {
+                x1: 200 - 13 * Math.sin((face.m * 6) * Math.PI / 180)
+                y1: 200 + 13 * Math.cos((face.m * 6) * Math.PI / 180)
+                x2: 200 + 151 * Math.sin((face.m * 6) * Math.PI / 180)
+                y2: 200 - 151 * Math.cos((face.m * 6) * Math.PI / 180)
+                stroke: face.ink("#d9faff")
+                weight: 6
+            }
+            DialCircle {
+                cx: 200
+                cy: 200
+                r: 9
+                paint: "#aa855d"
+                weight: 0
+            }
+        }
+        Item {
+            visible: face.idle
+            x: (face.m % 3 - 1) * 4
+            y: (Math.floor(face.m / 3) % 3 - 1) * 4
+            DialLine {
+                x1: 200 - 13 * Math.sin((face.h * 30 + face.m * 0.5) * Math.PI / 180)
+                y1: 200 + 13 * Math.cos((face.h * 30 + face.m * 0.5) * Math.PI / 180)
+                x2: 200 + 105 * Math.sin((face.h * 30 + face.m * 0.5) * Math.PI / 180)
+                y2: 200 - 105 * Math.cos((face.h * 30 + face.m * 0.5) * Math.PI / 180)
+                stroke: "#d6dbe2"
+                weight: 6
+            }
+            DialLine {
+                x1: 200 - 13 * Math.sin((face.m * 6) * Math.PI / 180)
+                y1: 200 + 13 * Math.cos((face.m * 6) * Math.PI / 180)
+                x2: 200 + 138 * Math.sin((face.m * 6) * Math.PI / 180)
+                y2: 200 - 138 * Math.cos((face.m * 6) * Math.PI / 180)
+                stroke: "#f0ddba"
+                weight: 4
+            }
+            DialCircle {
+                cx: 200
+                cy: 200
+                r: 6
+                paint: "#d6dbe2"
+                weight: 0
+            }
+            Repeater {
+                model: 4
+                delegate: Item {
+
+                    required property int index
+                    DialCircle {
+                        cx: 200 + 158 * Math.sin(index * Math.PI / 2)
+                        cy: 200 - 158 * Math.cos(index * Math.PI / 2)
+                        r: 3
+                        paint: "#a6a6a6"
+                        weight: 0
+                    }
+                }
+            }
         }
     }
-
+    MouseArea {
+        anchors.fill: parent
+        enabled: !face.idle
+        preventStealing: false
+        propagateComposedEvents: true
+        onClicked: mouse => {
+            mouse.accepted = false;
+        }
+        onDoubleClicked: mouse => {
+            mouse.accepted = false;
+        }
+        onPressAndHold: face.artworkEnabled = !face.artworkEnabled
+    }
 }

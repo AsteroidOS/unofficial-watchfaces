@@ -125,6 +125,8 @@ For more details about the test suite, see [tests/README.md](tests/README.md).
 
 ### Following great community contributions are available ###
 
+The 15 Norulab Atelier dials show the selected system wallpaper by default. Long-press the active dial to toggle its original artwork; the setting is local to the loaded dial. The gallery thumbnails use an example wallpaper.
+
 | Round Display | Square Display | Watchface Title | Creator |
 |---|---|---|---|
 | ![thumbnail](.thumbnails/analog-asteroid-logo-round.webp) |![thumbnail](.thumbnails/analog-asteroid-logo.webp) | [analog-asteroid-logo](analog-asteroid-logo/usr/share/asteroid-launcher/watchfaces/analog-asteroid-logo.qml) | [eLtMosen](https://github.com/eLtMosen) |
