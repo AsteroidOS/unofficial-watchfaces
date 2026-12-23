@@ -74,6 +74,7 @@ Item {
                 // LabeledSwitch changes its own checked property on tap. Keep it
                 // synchronized explicitly so that an external change remains visible.
                 property bool initialized: false
+
                 objectName: "artworkSwitch"
                 width: parent.width
                 height: Dims.l(25)
