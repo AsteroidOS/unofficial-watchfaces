@@ -125,7 +125,7 @@ For more details about the test suite, see [tests/README.md](tests/README.md).
 
 ### Following great community contributions are available ###
 
-The 15 Norulab Atelier dials show the selected system wallpaper by default. Long-press the active dial to toggle its original artwork; the setting is local to the loaded dial. The gallery thumbnails use an example wallpaper.
+The 15 Norulab Atelier dials show the selected system wallpaper by default. Long-press the active dial to toggle its original artwork, or use the **Original artwork** switch in the watchface settings (long-press its tile in the watchface selector). Both controls update the same persistent, per-face preference. The gallery thumbnails use an example wallpaper.
 
 | Round Display | Square Display | Watchface Title | Creator |
 |---|---|---|---|

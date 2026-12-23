@@ -1,14 +1,17 @@
 // Copyright (c) 2026 Norulab
 // SPDX-License-Identifier: MIT
+import Nemo.Configuration
 import QtQuick
 import QtQuick.Shapes
+import org.asteroid.controls
 
 Item {
     id: face
 
-    readonly property bool idle: displayAmbient
-    readonly property date instant: wallClock.time
-    readonly property bool ampm: use12H.value
+    // The Settings host also loads a hidden instance without launcher context.
+    readonly property bool idle: typeof displayAmbient !== "undefined" ? displayAmbient : false
+    readonly property date instant: typeof wallClock !== "undefined" && wallClock ? wallClock.time : new Date()
+    readonly property bool ampm: typeof use12H !== "undefined" && use12H ? Boolean(use12H.value) : false
     readonly property int m: instant.getMinutes()
     readonly property int hr: instant.getHours()
     readonly property int h: ampm ? (hr % 12 || 12) : hr
@@ -18,8 +21,9 @@ Item {
     readonly property string dateText: two(instant.getDate()) + " / " + two(instant.getMonth() + 1)
     property real phase: 1
     readonly property real q: Math.sin(Math.PI * phase)
-    // The launcher owns the wallpaper. Long press opts in to the original studio artwork.
-    property bool artworkEnabled: false
+    // Both the native settings row and the shortcut write this face-scoped preference.
+    readonly property bool artworkEnabled: Boolean(artworkPreference.value)
+    property Component settingsPage: artworkSettingsPage
     readonly property var dotDigits: ["755557", "262227", "717447", "717117", "557111", "747117", "747557", "711111", "757557", "757117"]
 
     function two(x) {
@@ -49,6 +53,54 @@ Item {
             wake.stop();
             phase = 1;
         }
+    }
+
+    ConfigurationValue {
+        id: artworkPreference
+
+        key: "/org/asteroidos/watchfaces/norulab-magnetique/artwork-enabled"
+        defaultValue: false
+    }
+
+    Component {
+        id: artworkSettingsPage
+
+        Item {
+            anchors.fill: parent
+
+            LabeledSwitch {
+                id: artworkSwitch
+
+                // LabeledSwitch changes its own checked property on tap. Keep it
+                // synchronized explicitly so that an external change remains visible.
+                property bool initialized: false
+                objectName: "artworkSwitch"
+                width: parent.width
+                height: Dims.l(25)
+                anchors.centerIn: parent
+                text: qsTr("Original artwork")
+                Component.onCompleted: {
+                    checked = Boolean(artworkPreference.value);
+                    initialized = true;
+                }
+                onCheckedChanged: {
+                    if (initialized && checked !== Boolean(artworkPreference.value))
+                        artworkPreference.value = checked;
+
+                }
+
+                Connections {
+                    function onValueChanged() {
+                        artworkSwitch.checked = Boolean(artworkPreference.value);
+                    }
+
+                    target: artworkPreference
+                }
+
+            }
+
+        }
+
     }
 
     NumberAnimation {
@@ -303,7 +355,7 @@ Item {
         onDoubleClicked: (mouse) => {
             mouse.accepted = false;
         }
-        onPressAndHold: face.artworkEnabled = !face.artworkEnabled
+        onPressAndHold: artworkPreference.value = !face.artworkEnabled
     }
 
 }
