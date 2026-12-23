@@ -5,8 +5,7 @@ import QtQuick.Shapes
 
 Item {
     id: face
-    anchors.fill: parent
-    clip: true
+
     readonly property bool idle: displayAmbient
     readonly property date instant: wallClock.time
     readonly property bool ampm: use12H.value
@@ -21,21 +20,28 @@ Item {
     readonly property real q: Math.sin(Math.PI * phase)
     // The launcher owns the wallpaper. Long press opts in to the original studio artwork.
     property bool artworkEnabled: false
+
     function two(x) {
         return ("0" + x).slice(-2);
     }
+
     function ink(value) {
         if (artworkEnabled || idle)
             return value;
+
         let col = Qt.color(value);
         let luminance = 0.2126 * col.r + 0.7152 * col.g + 0.0722 * col.b;
         return luminance < 0.58 ? Qt.rgba(col.r * 0.35 + 0.65, col.g * 0.35 + 0.65, col.b * 0.35 + 0.65, col.a) : col;
     }
+
+    anchors.fill: parent
+    clip: true
     onIdleChanged: {
         wake.stop();
         phase = 1;
         if (!idle && visible)
             wake.restart();
+
     }
     onVisibleChanged: {
         if (!visible) {
@@ -43,8 +49,10 @@ Item {
             phase = 1;
         }
     }
+
     NumberAnimation {
         id: wake
+
         target: face
         property: "phase"
         from: 0
@@ -52,256 +60,498 @@ Item {
         duration: 1100
         easing.type: Easing.OutQuad
     }
-    component DialLine: Item {
-        property real x1: 0
-        property real y1: 0
-        property real x2: 0
-        property real y2: 0
-        property color stroke: "white"
-        property real weight: 1
-        x: x1
-        y: y1
-        rotation: Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI
-        transformOrigin: Item.TopLeft
-        Rectangle {
-            visible: !face.artworkEnabled && !face.idle && parent.weight >= 4
-            x: -1
-            y: -(parent.weight + 2.4) / 2
-            width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1) + 2
-            height: parent.weight + 2.4
-            color: "#aa15202a"
-            antialiasing: true
-        }
-        Rectangle {
-            y: -parent.weight / 2
-            width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1)
-            height: parent.weight
-            color: parent.stroke
-            antialiasing: true
-        }
-    }
-    component DialCircle: Rectangle {
-        property real cx: 0
-        property real cy: 0
-        property real r: 0
-        property color paint: "white"
-        property real weight: 0
-        x: cx - r
-        y: cy - r
-        width: 2 * r
-        height: width
-        radius: r
-        color: weight > 0 ? "transparent" : paint
-        border.width: weight > 0 ? weight : (!face.artworkEnabled && !face.idle ? 1.2 : 0)
-        border.color: weight > 0 ? paint : "#aa16202b"
-        antialiasing: true
-    }
-    component DialText: Item {
-        id: label
-        property string value: ""
-        property real cx: 0
-        property real cy: 0
-        property real px: 20
-        property color paint: "white"
-        property real limit: 345
-        property bool contrast: !face.artworkEnabled && !face.idle
-        x: cx
-        y: cy
-        // A small translucent contrast plate keeps digits readable on bright and busy wallpapers.
-        Rectangle {
-            visible: label.contrast
-            width: Math.min(label.limit, glyph.width) + Math.max(4, label.px * 0.12)
-            height: label.px * 0.90
-            x: -width / 2
-            y: -label.px * 0.65
-            radius: Math.max(3, label.px * 0.07)
-            color: "#a4131c25"
-        }
-        Text {
-            id: glyph
-            x: -width / 2
-            y: -height / 2 - label.px * 0.21
-            text: label.value
-            color: label.contrast ? face.ink(label.paint) : label.paint
-            font.pixelSize: label.px
-            font.bold: true
-            style: label.contrast ? Text.Outline : Text.Normal
-            styleColor: "#161616"
-            transform: Scale {
-                origin.x: glyph.width / 2
-                xScale: Math.min(1, label.limit / Math.max(1, glyph.width))
-            }
-        }
-    }
+
     Rectangle {
         anchors.fill: parent
         visible: face.artworkEnabled
         color: face.idle ? "#000000" : "#fff5db"
     }
+
     Item {
         anchors.centerIn: parent
         width: 400
         height: 400
         scale: Math.min(face.width, face.height) / 400
+
         Item {
             visible: !face.idle
+
             Item {
                 visible: face.artworkEnabled
+
                 Repeater {
                     model: 64
-                    delegate: Item {
 
+                    delegate: Item {
                         required property int index
-                        DialLine {
-                            x1: 200
-                            y1: 364
-                            x2: 200 + 520 * Math.sin((index - 32) * Math.PI / 60)
-                            y2: 364 - 520 * Math.cos((index - 32) * Math.PI / 60)
-                            stroke: Math.abs(index - 32 - 54 * face.phase + 27) < 3 ? "#c8a572" : index % 2 ? "#efdab6" : "#faebcb"
-                            weight: 6
+
+                        Item {
+                            property real x1: 200
+                            property real y1: 364
+                            property real x2: 200 + 520 * Math.sin((index - 32) * Math.PI / 60)
+                            property real y2: 364 - 520 * Math.cos((index - 32) * Math.PI / 60)
+                            property color stroke: Math.abs(index - 32 - 54 * face.phase + 27) < 3 ? "#c8a572" : index % 2 ? "#efdab6" : "#faebcb"
+                            property real weight: 6
+
+                            x: x1
+                            y: y1
+                            rotation: Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI
+                            transformOrigin: Item.TopLeft
+
+                            Rectangle {
+                                visible: !face.artworkEnabled && !face.idle && parent.weight >= 4
+                                x: -1
+                                y: -(parent.weight + 2.4) / 2
+                                width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1) + 2
+                                height: parent.weight + 2.4
+                                color: "#aa15202a"
+                                antialiasing: true
+                            }
+
+                            Rectangle {
+                                y: -parent.weight / 2
+                                width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1)
+                                height: parent.weight
+                                color: parent.stroke
+                                antialiasing: true
+                            }
+
                         }
+
                     }
+
                 }
+
             }
+
             Repeater {
                 model: 16
+
                 delegate: Item {
                     required property int index
+
                     visible: !face.artworkEnabled
-                    DialLine {
-                        x1: 200
-                        y1: 364
-                        x2: 200 + 520 * Math.sin((index - 8) * Math.PI / 15)
-                        y2: 364 - 520 * Math.cos((index - 8) * Math.PI / 15)
-                        stroke: "#d7b97e"
-                        weight: 1.5
+
+                    Item {
+                        property real x1: 200
+                        property real y1: 364
+                        property real x2: 200 + 520 * Math.sin((index - 8) * Math.PI / 15)
+                        property real y2: 364 - 520 * Math.cos((index - 8) * Math.PI / 15)
+                        property color stroke: "#d7b97e"
+                        property real weight: 1.5
+
+                        x: x1
+                        y: y1
+                        rotation: Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI
+                        transformOrigin: Item.TopLeft
                         opacity: 0.3
+
+                        Rectangle {
+                            visible: !face.artworkEnabled && !face.idle && parent.weight >= 4
+                            x: -1
+                            y: -(parent.weight + 2.4) / 2
+                            width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1) + 2
+                            height: parent.weight + 2.4
+                            color: "#aa15202a"
+                            antialiasing: true
+                        }
+
+                        Rectangle {
+                            y: -parent.weight / 2
+                            width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1)
+                            height: parent.weight
+                            color: parent.stroke
+                            antialiasing: true
+                        }
+
                     }
+
                 }
+
             }
-            DialCircle {
-                cx: 200
-                cy: 200
-                r: 189
-                paint: face.ink("#98733f")
-                weight: 3
+
+            Rectangle {
+                property real cx: 200
+                property real cy: 200
+                property real r: 189
+                property color paint: face.ink("#98733f")
+                property real weight: 3
+
+                x: cx - r
+                y: cy - r
+                width: 2 * r
+                height: width
+                radius: r
+                color: weight > 0 ? "transparent" : paint
+                border.width: weight > 0 ? weight : (!face.artworkEnabled && !face.idle ? 1.2 : 0)
+                border.color: weight > 0 ? paint : "#aa16202b"
+                antialiasing: true
             }
+
             Repeater {
                 model: 60
-                delegate: Item {
 
+                delegate: Item {
                     required property int index
-                    DialLine {
-                        x1: 200 + 188 * Math.sin(index * Math.PI / 30)
-                        y1: 200 - 188 * Math.cos(index * Math.PI / 30)
-                        x2: 200 + (index % 5 ? 180 : 169) * Math.sin(index * Math.PI / 30)
-                        y2: 200 - (index % 5 ? 180 : 169) * Math.cos(index * Math.PI / 30)
-                        stroke: face.ink("#514131")
-                        weight: index % 5 ? 1 : 4
+
+                    Item {
+                        property real x1: 200 + 188 * Math.sin(index * Math.PI / 30)
+                        property real y1: 200 - 188 * Math.cos(index * Math.PI / 30)
+                        property real x2: 200 + (index % 5 ? 180 : 169) * Math.sin(index * Math.PI / 30)
+                        property real y2: 200 - (index % 5 ? 180 : 169) * Math.cos(index * Math.PI / 30)
+                        property color stroke: face.ink("#514131")
+                        property real weight: index % 5 ? 1 : 4
+
+                        x: x1
+                        y: y1
+                        rotation: Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI
+                        transformOrigin: Item.TopLeft
+
+                        Rectangle {
+                            visible: !face.artworkEnabled && !face.idle && parent.weight >= 4
+                            x: -1
+                            y: -(parent.weight + 2.4) / 2
+                            width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1) + 2
+                            height: parent.weight + 2.4
+                            color: "#aa15202a"
+                            antialiasing: true
+                        }
+
+                        Rectangle {
+                            y: -parent.weight / 2
+                            width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1)
+                            height: parent.weight
+                            color: parent.stroke
+                            antialiasing: true
+                        }
+
                     }
+
                 }
+
             }
+
             Repeater {
                 model: 4
-                delegate: Item {
 
+                delegate: Item {
                     required property int index
-                    DialText {
-                        value: String(index ? index * 3 : 12)
-                        cx: 200 + 143 * Math.sin(index * Math.PI / 2)
-                        cy: 200 - 143 * Math.cos(index * Math.PI / 2)
-                        px: 26
-                        paint: "#263543"
-                        limit: 345
+
+                    Item {
+                        id: dialLabel5
+
+                        property string value: String(index ? index * 3 : 12)
+                        property real cx: 200 + 143 * Math.sin(index * Math.PI / 2)
+                        property real cy: 200 - 143 * Math.cos(index * Math.PI / 2)
+                        property real px: 26
+                        property color paint: "#263543"
+                        property real limit: 345
+                        property bool contrast: !face.artworkEnabled && !face.idle
+
+                        x: cx
+                        y: cy
+
+                        // A small translucent contrast plate keeps digits readable on bright and busy wallpapers.
+                        Rectangle {
+                            visible: dialLabel5.contrast
+                            width: Math.min(dialLabel5.limit, dialGlyph5.width) + Math.max(4, dialLabel5.px * 0.12)
+                            height: dialLabel5.px * 0.9
+                            x: -width / 2
+                            y: -dialLabel5.px * 0.65
+                            radius: Math.max(3, dialLabel5.px * 0.07)
+                            color: "#a4131c25"
+                        }
+
+                        Text {
+                            id: dialGlyph5
+
+                            x: -width / 2
+                            y: -height / 2 - dialLabel5.px * 0.21
+                            text: dialLabel5.value
+                            color: dialLabel5.contrast ? face.ink(dialLabel5.paint) : dialLabel5.paint
+                            font.pixelSize: dialLabel5.px
+                            font.bold: true
+                            style: dialLabel5.contrast ? Text.Outline : Text.Normal
+                            styleColor: "#161616"
+
+                            transform: Scale {
+                                origin.x: dialGlyph5.width / 2
+                                xScale: Math.min(1, dialLabel5.limit / Math.max(1, dialGlyph5.width))
+                            }
+
+                        }
+
                     }
+
                 }
+
             }
-            DialText {
-                value: face.dateText
-                cx: 200
-                cy: 281
-                px: 18
-                paint: "#263543"
-                limit: 345
+
+            Item {
+                id: dialLabel6
+
+                property string value: face.dateText
+                property real cx: 200
+                property real cy: 281
+                property real px: 18
+                property color paint: "#263543"
+                property real limit: 345
+                property bool contrast: !face.artworkEnabled && !face.idle
+
+                x: cx
+                y: cy
+
+                // A small translucent contrast plate keeps digits readable on bright and busy wallpapers.
+                Rectangle {
+                    visible: dialLabel6.contrast
+                    width: Math.min(dialLabel6.limit, dialGlyph6.width) + Math.max(4, dialLabel6.px * 0.12)
+                    height: dialLabel6.px * 0.9
+                    x: -width / 2
+                    y: -dialLabel6.px * 0.65
+                    radius: Math.max(3, dialLabel6.px * 0.07)
+                    color: "#a4131c25"
+                }
+
+                Text {
+                    id: dialGlyph6
+
+                    x: -width / 2
+                    y: -height / 2 - dialLabel6.px * 0.21
+                    text: dialLabel6.value
+                    color: dialLabel6.contrast ? face.ink(dialLabel6.paint) : dialLabel6.paint
+                    font.pixelSize: dialLabel6.px
+                    font.bold: true
+                    style: dialLabel6.contrast ? Text.Outline : Text.Normal
+                    styleColor: "#161616"
+
+                    transform: Scale {
+                        origin.x: dialGlyph6.width / 2
+                        xScale: Math.min(1, dialLabel6.limit / Math.max(1, dialGlyph6.width))
+                    }
+
+                }
+
             }
-            DialLine {
-                x1: 200 - 13 * Math.sin((face.h * 30 + face.m * 0.5) * Math.PI / 180)
-                y1: 200 + 13 * Math.cos((face.h * 30 + face.m * 0.5) * Math.PI / 180)
-                x2: 200 + 102 * Math.sin((face.h * 30 + face.m * 0.5) * Math.PI / 180)
-                y2: 200 - 102 * Math.cos((face.h * 30 + face.m * 0.5) * Math.PI / 180)
-                stroke: face.ink("#192f3c")
-                weight: 13
+
+            Item {
+                property real x1: 200 - 13 * Math.sin((face.h * 30 + face.m * 0.5) * Math.PI / 180)
+                property real y1: 200 + 13 * Math.cos((face.h * 30 + face.m * 0.5) * Math.PI / 180)
+                property real x2: 200 + 102 * Math.sin((face.h * 30 + face.m * 0.5) * Math.PI / 180)
+                property real y2: 200 - 102 * Math.cos((face.h * 30 + face.m * 0.5) * Math.PI / 180)
+                property color stroke: face.ink("#192f3c")
+                property real weight: 13
+
+                x: x1
+                y: y1
+                rotation: Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI
+                transformOrigin: Item.TopLeft
+
+                Rectangle {
+                    visible: !face.artworkEnabled && !face.idle && parent.weight >= 4
+                    x: -1
+                    y: -(parent.weight + 2.4) / 2
+                    width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1) + 2
+                    height: parent.weight + 2.4
+                    color: "#aa15202a"
+                    antialiasing: true
+                }
+
+                Rectangle {
+                    y: -parent.weight / 2
+                    width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1)
+                    height: parent.weight
+                    color: parent.stroke
+                    antialiasing: true
+                }
+
             }
-            DialLine {
-                x1: 200 - 13 * Math.sin((face.m * 6) * Math.PI / 180)
-                y1: 200 + 13 * Math.cos((face.m * 6) * Math.PI / 180)
-                x2: 200 + 151 * Math.sin((face.m * 6) * Math.PI / 180)
-                y2: 200 - 151 * Math.cos((face.m * 6) * Math.PI / 180)
-                stroke: face.ink("#bd3326")
-                weight: 7
+
+            Item {
+                property real x1: 200 - 13 * Math.sin((face.m * 6) * Math.PI / 180)
+                property real y1: 200 + 13 * Math.cos((face.m * 6) * Math.PI / 180)
+                property real x2: 200 + 151 * Math.sin((face.m * 6) * Math.PI / 180)
+                property real y2: 200 - 151 * Math.cos((face.m * 6) * Math.PI / 180)
+                property color stroke: face.ink("#bd3326")
+                property real weight: 7
+
+                x: x1
+                y: y1
+                rotation: Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI
+                transformOrigin: Item.TopLeft
+
+                Rectangle {
+                    visible: !face.artworkEnabled && !face.idle && parent.weight >= 4
+                    x: -1
+                    y: -(parent.weight + 2.4) / 2
+                    width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1) + 2
+                    height: parent.weight + 2.4
+                    color: "#aa15202a"
+                    antialiasing: true
+                }
+
+                Rectangle {
+                    y: -parent.weight / 2
+                    width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1)
+                    height: parent.weight
+                    color: parent.stroke
+                    antialiasing: true
+                }
+
             }
-            DialCircle {
-                cx: 200
-                cy: 200
-                r: 10
-                paint: "#c28a4b"
-                weight: 0
+
+            Rectangle {
+                property real cx: 200
+                property real cy: 200
+                property real r: 10
+                property color paint: "#c28a4b"
+                property real weight: 0
+
+                x: cx - r
+                y: cy - r
+                width: 2 * r
+                height: width
+                radius: r
+                color: weight > 0 ? "transparent" : paint
+                border.width: weight > 0 ? weight : (!face.artworkEnabled && !face.idle ? 1.2 : 0)
+                border.color: weight > 0 ? paint : "#aa16202b"
+                antialiasing: true
             }
+
         }
+
         Item {
             visible: face.idle
             x: (face.m % 3 - 1) * 4
             y: (Math.floor(face.m / 3) % 3 - 1) * 4
-            DialLine {
-                x1: 200 - 13 * Math.sin((face.h * 30 + face.m * 0.5) * Math.PI / 180)
-                y1: 200 + 13 * Math.cos((face.h * 30 + face.m * 0.5) * Math.PI / 180)
-                x2: 200 + 105 * Math.sin((face.h * 30 + face.m * 0.5) * Math.PI / 180)
-                y2: 200 - 105 * Math.cos((face.h * 30 + face.m * 0.5) * Math.PI / 180)
-                stroke: "#d6dbe2"
-                weight: 6
+
+            Item {
+                property real x1: 200 - 13 * Math.sin((face.h * 30 + face.m * 0.5) * Math.PI / 180)
+                property real y1: 200 + 13 * Math.cos((face.h * 30 + face.m * 0.5) * Math.PI / 180)
+                property real x2: 200 + 105 * Math.sin((face.h * 30 + face.m * 0.5) * Math.PI / 180)
+                property real y2: 200 - 105 * Math.cos((face.h * 30 + face.m * 0.5) * Math.PI / 180)
+                property color stroke: "#d6dbe2"
+                property real weight: 6
+
+                x: x1
+                y: y1
+                rotation: Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI
+                transformOrigin: Item.TopLeft
+
+                Rectangle {
+                    visible: !face.artworkEnabled && !face.idle && parent.weight >= 4
+                    x: -1
+                    y: -(parent.weight + 2.4) / 2
+                    width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1) + 2
+                    height: parent.weight + 2.4
+                    color: "#aa15202a"
+                    antialiasing: true
+                }
+
+                Rectangle {
+                    y: -parent.weight / 2
+                    width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1)
+                    height: parent.weight
+                    color: parent.stroke
+                    antialiasing: true
+                }
+
             }
-            DialLine {
-                x1: 200 - 13 * Math.sin((face.m * 6) * Math.PI / 180)
-                y1: 200 + 13 * Math.cos((face.m * 6) * Math.PI / 180)
-                x2: 200 + 138 * Math.sin((face.m * 6) * Math.PI / 180)
-                y2: 200 - 138 * Math.cos((face.m * 6) * Math.PI / 180)
-                stroke: "#efc78d"
-                weight: 4
+
+            Item {
+                property real x1: 200 - 13 * Math.sin((face.m * 6) * Math.PI / 180)
+                property real y1: 200 + 13 * Math.cos((face.m * 6) * Math.PI / 180)
+                property real x2: 200 + 138 * Math.sin((face.m * 6) * Math.PI / 180)
+                property real y2: 200 - 138 * Math.cos((face.m * 6) * Math.PI / 180)
+                property color stroke: "#efc78d"
+                property real weight: 4
+
+                x: x1
+                y: y1
+                rotation: Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI
+                transformOrigin: Item.TopLeft
+
+                Rectangle {
+                    visible: !face.artworkEnabled && !face.idle && parent.weight >= 4
+                    x: -1
+                    y: -(parent.weight + 2.4) / 2
+                    width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1) + 2
+                    height: parent.weight + 2.4
+                    color: "#aa15202a"
+                    antialiasing: true
+                }
+
+                Rectangle {
+                    y: -parent.weight / 2
+                    width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1)
+                    height: parent.weight
+                    color: parent.stroke
+                    antialiasing: true
+                }
+
             }
-            DialCircle {
-                cx: 200
-                cy: 200
-                r: 6
-                paint: "#d6dbe2"
-                weight: 0
+
+            Rectangle {
+                property real cx: 200
+                property real cy: 200
+                property real r: 6
+                property color paint: "#d6dbe2"
+                property real weight: 0
+
+                x: cx - r
+                y: cy - r
+                width: 2 * r
+                height: width
+                radius: r
+                color: weight > 0 ? "transparent" : paint
+                border.width: weight > 0 ? weight : (!face.artworkEnabled && !face.idle ? 1.2 : 0)
+                border.color: weight > 0 ? paint : "#aa16202b"
+                antialiasing: true
             }
+
             Repeater {
                 model: 4
-                delegate: Item {
 
+                delegate: Item {
                     required property int index
-                    DialCircle {
-                        cx: 200 + 158 * Math.sin(index * Math.PI / 2)
-                        cy: 200 - 158 * Math.cos(index * Math.PI / 2)
-                        r: 3
-                        paint: "#a6a6a6"
-                        weight: 0
+
+                    Rectangle {
+                        property real cx: 200 + 158 * Math.sin(index * Math.PI / 2)
+                        property real cy: 200 - 158 * Math.cos(index * Math.PI / 2)
+                        property real r: 3
+                        property color paint: "#a6a6a6"
+                        property real weight: 0
+
+                        x: cx - r
+                        y: cy - r
+                        width: 2 * r
+                        height: width
+                        radius: r
+                        color: weight > 0 ? "transparent" : paint
+                        border.width: weight > 0 ? weight : (!face.artworkEnabled && !face.idle ? 1.2 : 0)
+                        border.color: weight > 0 ? paint : "#aa16202b"
+                        antialiasing: true
                     }
+
                 }
+
             }
+
         }
+
     }
+
     MouseArea {
         anchors.fill: parent
         enabled: !face.idle
         preventStealing: false
         propagateComposedEvents: true
-        onClicked: mouse => {
+        onClicked: (mouse) => {
             mouse.accepted = false;
         }
-        onDoubleClicked: mouse => {
+        onDoubleClicked: (mouse) => {
             mouse.accepted = false;
         }
         onPressAndHold: face.artworkEnabled = !face.artworkEnabled
     }
+
 }
