@@ -1,0 +1,362 @@
+// Copyright (c) 2026 Norulab
+// SPDX-License-Identifier: MIT
+import Nemo.Configuration
+import QtQuick
+import QtQuick.Shapes
+import org.asteroid.controls
+
+Item {
+    id: face
+
+    // The Settings host also loads a hidden instance without launcher context.
+    readonly property bool idle: typeof displayAmbient !== "undefined" ? displayAmbient : false
+    readonly property date instant: typeof wallClock !== "undefined" && wallClock ? wallClock.time : new Date()
+    readonly property bool ampm: typeof use12H !== "undefined" && use12H ? Boolean(use12H.value) : false
+    readonly property int m: instant.getMinutes()
+    readonly property int hr: instant.getHours()
+    readonly property int h: ampm ? (hr % 12 || 12) : hr
+    readonly property string hoursText: two(h)
+    readonly property string minutesText: two(m)
+    readonly property string timeText: hoursText + ":" + minutesText
+    readonly property string dateText: two(instant.getDate()) + " / " + two(instant.getMonth() + 1)
+    property real phase: 1
+    readonly property real q: Math.sin(Math.PI * phase)
+    // Both the native settings row and the shortcut write this face-scoped preference.
+    readonly property bool artworkEnabled: Boolean(artworkPreference.value)
+    property Component settingsPage: artworkSettingsPage
+    readonly property var dotDigits: ["755557", "262227", "717447", "717117", "557111", "747117", "747557", "711111", "757557", "757117"]
+
+    function two(x) {
+        return ("0" + x).slice(-2);
+    }
+
+    function ink(value) {
+        if (artworkEnabled || idle)
+            return value;
+
+        let col = Qt.color(value);
+        let luminance = 0.2126 * col.r + 0.7152 * col.g + 0.0722 * col.b;
+        return luminance < 0.58 ? Qt.rgba(col.r * 0.35 + 0.65, col.g * 0.35 + 0.65, col.b * 0.35 + 0.65, col.a) : col;
+    }
+
+    anchors.fill: parent
+    clip: true
+    onIdleChanged: {
+        wake.stop();
+        phase = 1;
+        if (!idle && visible)
+            wake.restart();
+
+    }
+    onVisibleChanged: {
+        if (!visible) {
+            wake.stop();
+            phase = 1;
+        }
+    }
+
+    ConfigurationValue {
+        id: artworkPreference
+
+        key: "/org/asteroidos/watchfaces/norulab-magnetique/artwork-enabled"
+        defaultValue: false
+    }
+
+    Component {
+        id: artworkSettingsPage
+
+        Item {
+            anchors.fill: parent
+
+            LabeledSwitch {
+                id: artworkSwitch
+
+                // LabeledSwitch changes its own checked property on tap. Keep it
+                // synchronized explicitly so that an external change remains visible.
+                property bool initialized: false
+
+                objectName: "artworkSwitch"
+                width: parent.width
+                height: Dims.l(25)
+                anchors.centerIn: parent
+                text: qsTr("Original artwork")
+                Component.onCompleted: {
+                    checked = Boolean(artworkPreference.value);
+                    initialized = true;
+                }
+                onCheckedChanged: {
+                    if (initialized && checked !== Boolean(artworkPreference.value))
+                        artworkPreference.value = checked;
+
+                }
+
+                Connections {
+                    function onValueChanged() {
+                        artworkSwitch.checked = Boolean(artworkPreference.value);
+                    }
+
+                    target: artworkPreference
+                }
+
+            }
+
+        }
+
+    }
+
+    NumberAnimation {
+        id: wake
+
+        target: face
+        property: "phase"
+        from: 0
+        to: 1
+        duration: 1100
+        easing.type: Easing.OutQuad
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        visible: face.artworkEnabled
+        color: face.idle ? "#000000" : "#efe9d4"
+    }
+
+    Item {
+        anchors.centerIn: parent
+        width: 400
+        height: 400
+        scale: Math.min(face.width, face.height) / 400
+
+        Item {
+            visible: !face.idle
+
+            // The digit tiles animate their native local scale; no dial repaint.
+            Repeater {
+                model: 72
+
+                delegate: Item {
+                    required property int index
+                    readonly property int rowIndex: Math.floor(index / 6) + (index >= 36 ? 2 : 0)
+                    readonly property int colIndex: index % 6 + (index % 6 >= 3 ? 1 : 0)
+                    readonly property int bit: Number(face.dotDigits[Number((face.hoursText + face.minutesText)[(rowIndex > 6 ? 2 : 0) + (colIndex > 3 ? 1 : 0)])][rowIndex % 8]) & (4 >> (colIndex % 4))
+
+                    x: 200 + (colIndex - 3) * 28
+                    y: 200 + (rowIndex - 6.5) * 22
+
+                    Rectangle {
+                        property real cx: 0
+                        property real cy: 0
+                        property real r: 10
+                        property color paint: "#cfc9b5"
+                        property real weight: 0
+
+                        x: cx - r
+                        y: cy - r
+                        width: 2 * r
+                        height: width
+                        radius: r
+                        color: weight > 0 ? "transparent" : paint
+                        border.width: weight > 0 ? weight : (!face.artworkEnabled && !face.idle ? 1.2 : 0)
+                        border.color: weight > 0 ? paint : "#aa16202b"
+                        antialiasing: true
+                        opacity: face.artworkEnabled ? 1 : 0.65
+                    }
+
+                    Rectangle {
+                        property real cx: 0
+                        property real cy: 0
+                        property real r: 9
+                        property color paint: face.artworkEnabled ? (bit ? (rowIndex < 6 ? "#182c32" : "#f25722") : "#e5dfcb") : (bit ? (rowIndex < 6 ? "#c2ffed" : "#ff7b37") : "#34434a")
+                        property real weight: 0
+
+                        x: cx - r
+                        y: cy - r
+                        width: 2 * r
+                        height: width
+                        radius: r
+                        color: weight > 0 ? "transparent" : paint
+                        border.width: weight > 0 ? weight : (!face.artworkEnabled && !face.idle ? 1.2 : 0)
+                        border.color: weight > 0 ? paint : "#aa16202b"
+                        antialiasing: true
+
+                        transform: Scale {
+                            origin.x: 9
+                            origin.y: 9
+                            yScale: Math.max(0.09, Math.abs(Math.cos(Math.PI * Math.min(1, Math.max(0, 2 * face.phase - (rowIndex + colIndex) / 20)))))
+                        }
+
+                    }
+
+                }
+
+            }
+
+            Item {
+                id: dialLabel3
+
+                property string value: face.dateText
+                property real cx: 200
+                property real cy: 200
+                property real px: 19
+                property color paint: "#233237"
+                property real limit: 345
+                property bool contrast: !face.artworkEnabled && !face.idle
+
+                x: cx
+                y: cy
+
+                // A small translucent contrast plate keeps digits readable on bright and busy wallpapers.
+                Rectangle {
+                    visible: dialLabel3.contrast
+                    width: Math.min(dialLabel3.limit, dialGlyph3.width) + Math.max(4, dialLabel3.px * 0.12)
+                    height: dialLabel3.px * 0.9
+                    x: -width / 2
+                    y: -dialLabel3.px * 0.65
+                    radius: Math.max(3, dialLabel3.px * 0.07)
+                    color: "#a4131c25"
+                }
+
+                Text {
+                    id: dialGlyph3
+
+                    x: -width / 2
+                    y: -height / 2 - dialLabel3.px * 0.21
+                    text: dialLabel3.value
+                    color: dialLabel3.contrast ? face.ink(dialLabel3.paint) : dialLabel3.paint
+                    font.pixelSize: dialLabel3.px
+                    font.bold: true
+                    style: dialLabel3.contrast ? Text.Outline : Text.Normal
+                    styleColor: "#161616"
+
+                    transform: Scale {
+                        origin.x: dialGlyph3.width / 2
+                        xScale: Math.min(1, dialLabel3.limit / Math.max(1, dialGlyph3.width))
+                    }
+
+                }
+
+            }
+
+        }
+
+        Item {
+            visible: face.idle
+            x: (face.m % 3 - 1) * 4
+            y: (Math.floor(face.m / 3) % 3 - 1) * 4
+
+            Item {
+                id: dialLabel4
+
+                property string value: face.timeText
+                property real cx: 200
+                property real cy: 195
+                property real px: 65
+                property color paint: "#d3d8e0"
+                property real limit: 260
+                property bool contrast: !face.artworkEnabled && !face.idle
+
+                x: cx
+                y: cy
+
+                // A small translucent contrast plate keeps digits readable on bright and busy wallpapers.
+                Rectangle {
+                    visible: dialLabel4.contrast
+                    width: Math.min(dialLabel4.limit, dialGlyph4.width) + Math.max(4, dialLabel4.px * 0.12)
+                    height: dialLabel4.px * 0.9
+                    x: -width / 2
+                    y: -dialLabel4.px * 0.65
+                    radius: Math.max(3, dialLabel4.px * 0.07)
+                    color: "#a4131c25"
+                }
+
+                Text {
+                    id: dialGlyph4
+
+                    x: -width / 2
+                    y: -height / 2 - dialLabel4.px * 0.21
+                    text: dialLabel4.value
+                    color: dialLabel4.contrast ? face.ink(dialLabel4.paint) : dialLabel4.paint
+                    font.pixelSize: dialLabel4.px
+                    font.bold: true
+                    style: dialLabel4.contrast ? Text.Outline : Text.Normal
+                    styleColor: "#161616"
+
+                    transform: Scale {
+                        origin.x: dialGlyph4.width / 2
+                        xScale: Math.min(1, dialLabel4.limit / Math.max(1, dialGlyph4.width))
+                    }
+
+                }
+
+            }
+
+            Item {
+                property real x1: 132
+                property real y1: 248
+                property real x2: 268
+                property real y2: 248
+                property color stroke: "#303439"
+                property real weight: 2
+
+                x: x1
+                y: y1
+                rotation: Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI
+                transformOrigin: Item.TopLeft
+
+                Rectangle {
+                    visible: !face.artworkEnabled && !face.idle && parent.weight >= 4
+                    x: -1
+                    y: -(parent.weight + 2.4) / 2
+                    width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1) + 2
+                    height: parent.weight + 2.4
+                    color: "#aa15202a"
+                    antialiasing: true
+                }
+
+                Rectangle {
+                    y: -parent.weight / 2
+                    width: Math.hypot(parent.x2 - parent.x1, parent.y2 - parent.y1)
+                    height: parent.weight
+                    color: parent.stroke
+                    antialiasing: true
+                }
+
+            }
+
+            Rectangle {
+                property real cx: 132 + 136 * face.m / 59
+                property real cy: 248
+                property real r: 3
+                property color paint: "#ff7231"
+                property real weight: 0
+
+                x: cx - r
+                y: cy - r
+                width: 2 * r
+                height: width
+                radius: r
+                color: weight > 0 ? "transparent" : paint
+                border.width: weight > 0 ? weight : (!face.artworkEnabled && !face.idle ? 1.2 : 0)
+                border.color: weight > 0 ? paint : "#aa16202b"
+                antialiasing: true
+            }
+
+        }
+
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        enabled: !face.idle
+        preventStealing: false
+        propagateComposedEvents: true
+        onClicked: (mouse) => {
+            mouse.accepted = false;
+        }
+        onDoubleClicked: (mouse) => {
+            mouse.accepted = false;
+        }
+        onPressAndHold: artworkPreference.value = !face.artworkEnabled
+    }
+
+}
