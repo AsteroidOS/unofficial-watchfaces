@@ -17,10 +17,11 @@ Item {
     readonly property int hour: ampm ? (hour24 % 12 || 12) : hour24
     readonly property string hoursText: two(hour)
     readonly property string minutesText: two(minute)
-    readonly property string meridiem: ampm ? (hour24 < 12 ? " AM" : " PM") : ""
+    readonly property string meridiem: ampm ? " " + instant.toLocaleTimeString(Qt.locale(), "ap") : ""
     readonly property string timeText: hoursText + ":" + minutesText + meridiem
-    readonly property string dateText: instant.toLocaleDateString(Qt.locale(), "d MMM") + meridiem
+    readonly property string dateText: instant.toLocaleDateString(Qt.locale(), "d MMM")
     property real phase: 1
+    readonly property real minuteRadius: 0.3475
     readonly property real minuteAngle: (minute - 7 * (1 - phase)) * Math.PI / 30
     // Both the native settings row and the shortcut write this face-scoped preference.
     readonly property bool artworkEnabled: Boolean(artworkPreference.value)
@@ -59,7 +60,7 @@ Item {
         id: artworkPreference
 
         key: "/org/asteroidos/watchfaces/norulab-bauhaus/artwork-enabled"
-        defaultValue: false
+        defaultValue: true
     }
 
     Component {
@@ -77,7 +78,7 @@ Item {
 
                 objectName: "artworkSwitch"
                 width: parent.width
-                height: Dims.l(25)
+                height: parent.height * 0.25
                 anchors.centerIn: parent
                 text: qsTr("Original artwork")
                 Component.onCompleted: {
@@ -124,9 +125,9 @@ Item {
     Item {
         id: dial
 
-        anchors.centerIn: parent
         width: Math.min(face.width, face.height)
         height: width
+        anchors.centerIn: parent
 
         Item {
             anchors.fill: parent
@@ -198,6 +199,7 @@ Item {
                     pixelSize: Math.max(1, Math.round(dial.width * 0.4275))
                 }
 
+                // Intentionally condense the tall hour digits to preserve the original Bauhaus proportions.
                 transform: Scale {
                     origin.x: hourDigits.width / 2
                     xScale: Math.min(1, dial.width * 0.455 / Math.max(1, hourDigits.width))
@@ -215,7 +217,7 @@ Item {
                     rotation: index * 6
 
                     Rectangle {
-                        width: dial.width * (index % 5 ? 0.0025 : 0.01)
+                        width: Math.max(1, dial.width * (index % 5 ? 0.0025 : 0.01))
                         height: dial.height * (index % 5 ? 0.02 : 0.0475)
                         color: face.ink("#302721")
                         antialiasing: true
@@ -253,7 +255,7 @@ Item {
 
                 Rectangle {
                     width: dial.width * 0.015
-                    height: dial.height * 0.3475
+                    height: dial.height * face.minuteRadius
                     color: face.ink("#151719")
                     antialiasing: true
 
@@ -279,8 +281,8 @@ Item {
 
                 anchors {
                     centerIn: parent
-                    horizontalCenterOffset: dial.width * 0.3475 * Math.sin(face.minuteAngle)
-                    verticalCenterOffset: -dial.height * 0.3475 * Math.cos(face.minuteAngle)
+                    horizontalCenterOffset: dial.width * face.minuteRadius * Math.sin(face.minuteAngle)
+                    verticalCenterOffset: -dial.height * face.minuteRadius * Math.cos(face.minuteAngle)
                 }
 
                 Text {
@@ -299,9 +301,9 @@ Item {
             }
 
             Rectangle {
-                anchors.centerIn: parent
                 width: dial.width * 0.035
                 height: width
+                anchors.centerIn: parent
                 radius: width / 2
                 color: "#fff6d8"
                 antialiasing: true
@@ -336,12 +338,12 @@ Item {
         }
 
         Item {
-            anchors.centerIn: parent
             width: parent.width
             height: parent.height
             visible: face.idle
 
             anchors {
+                centerIn: parent
                 horizontalCenterOffset: (face.minute % 3 - 1) * dial.width * 0.01
                 verticalCenterOffset: (Math.floor(face.minute / 3) % 3 - 1) * dial.height * 0.01
             }
