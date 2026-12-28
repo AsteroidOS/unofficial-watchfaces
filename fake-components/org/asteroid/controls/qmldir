@@ -1,3 +1,4 @@
 module org.asteroid.controls
 Icon Icon.qml
 Label Label.qml
+LabeledSwitch LabeledSwitch.qml
