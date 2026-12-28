@@ -17,7 +17,7 @@ Item {
     readonly property int hour: ampm ? (hour24 % 12 || 12) : hour24
     readonly property string hoursText: two(hour)
     readonly property string minutesText: two(minute)
-    readonly property string meridiem: ampm ? " " + instant.toLocaleTimeString(Qt.locale(), "ap") : ""
+    readonly property string meridiem: ampm ? " " + instant.toLocaleTimeString(Qt.locale(), "AP") : ""
     readonly property string timeText: hoursText + ":" + minutesText + meridiem
     readonly property string dateText: instant.toLocaleDateString(Qt.locale(), "d MMM")
     property real phase: 1
@@ -41,7 +41,6 @@ Item {
     }
 
     anchors.fill: parent
-    clip: true
     onIdleChanged: {
         wake.stop();
         phase = 1;
@@ -315,7 +314,7 @@ Item {
                 width: dial.width * 0.26
                 horizontalAlignment: Text.AlignHCenter
                 fontSizeMode: Text.HorizontalFit
-                text: face.dateText
+                text: face.dateText + face.meridiem
                 color: face.ink("#232427")
                 style: face.artworkEnabled ? Text.Normal : Text.Outline
                 styleColor: "#161616"
