@@ -57,9 +57,7 @@ Item {
                     origin.y: height / 2
                     angle: (index) * 6
                 }
-
             }
-
         }
 
         layer.effect: DropShadow {
@@ -70,7 +68,6 @@ Item {
             samples: 13
             color: Qt.rgba(0, 0, 0, 0.6)
         }
-
     }
 
     Item {
@@ -103,7 +100,6 @@ Item {
                 samples: 11
                 color: Qt.rgba(0, 0, 0, 0.2)
             }
-
         }
 
         Image {
@@ -128,7 +124,6 @@ Item {
                 samples: 13
                 color: Qt.rgba(0, 0, 0, 0.3)
             }
-
         }
 
         Image {
@@ -144,9 +139,6 @@ Item {
                 origin.y: secondSVG.height / 2
                 angle: (wallClock.time.getSeconds() * 6)
             }
-
         }
-
     }
-
 }

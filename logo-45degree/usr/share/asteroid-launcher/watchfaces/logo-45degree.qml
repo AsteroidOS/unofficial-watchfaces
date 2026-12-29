@@ -58,7 +58,6 @@ Item {
             transform: Rotation {
                 angle: -45
             }
-
         }
 
         Text {
@@ -81,7 +80,6 @@ Item {
             transform: Rotation {
                 angle: +45
             }
-
         }
 
         Text {
@@ -104,9 +102,6 @@ Item {
             transform: Rotation {
                 angle: -45
             }
-
         }
-
     }
-
 }

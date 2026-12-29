@@ -55,7 +55,6 @@ Item {
                 samples: 9
                 color: neonColor[hourColor]
             }
-
         }
 
         Image {
@@ -82,7 +81,6 @@ Item {
                 samples: 9
                 color: neonColor[hourColor]
             }
-
         }
 
         Image {
@@ -109,7 +107,6 @@ Item {
                 samples: 10
                 color: neonColor[hourColor]
             }
-
         }
 
         Image {
@@ -128,15 +125,13 @@ Item {
                 origin.y: secondSVG.height / 2
                 angle: (wallClock.time.getSeconds() * 6)
             }
-
         }
-
     }
 
     Connections {
         function onTimeChanged() {
             if (!visible)
-                return ;
+                return;
 
             var h = wallClock.time.toLocaleString(Qt.locale(), "hh ap").slice(0, 2);
             if (root.currentHour !== h) {
@@ -147,5 +142,4 @@ Item {
 
         target: wallClock
     }
-
 }

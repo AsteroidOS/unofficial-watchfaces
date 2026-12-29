@@ -40,7 +40,6 @@ Item {
                     target: background
                     source: imgPath + "background.svg"
                 }
-
             }
 
             transitions: Transition {
@@ -51,9 +50,7 @@ Item {
                 ColorAnimation {
                     duration: 300
                 }
-
             }
-
         }
 
         Image {
@@ -77,7 +74,6 @@ Item {
                     target: logoAsteroid
                     source: imgPath + "asteroid_logo_wb.png"
                 }
-
             }
 
             transitions: Transition {
@@ -88,9 +84,7 @@ Item {
                 ColorAnimation {
                     duration: 300
                 }
-
             }
-
         }
 
         Text {
@@ -120,7 +114,6 @@ Item {
                     target: asteroidSlogan
                     color: "white"
                 }
-
             }
 
             transitions: Transition {
@@ -131,9 +124,7 @@ Item {
                 ColorAnimation {
                     duration: 500
                 }
-
             }
-
         }
 
         Text {
@@ -164,7 +155,6 @@ Item {
                     target: dayDisplay
                     color: "white"
                 }
-
             }
 
             transitions: Transition {
@@ -175,9 +165,7 @@ Item {
                 ColorAnimation {
                     duration: 500
                 }
-
             }
-
         }
 
         Text {
@@ -208,7 +196,6 @@ Item {
                     target: dowDisplay
                     color: "white"
                 }
-
             }
 
             transitions: Transition {
@@ -219,9 +206,7 @@ Item {
                 ColorAnimation {
                     duration: 500
                 }
-
             }
-
         }
 
         Text {
@@ -251,7 +236,6 @@ Item {
                     target: monthDisplay
                     color: "white"
                 }
-
             }
 
             transitions: Transition {
@@ -262,9 +246,7 @@ Item {
                 ColorAnimation {
                     duration: 500
                 }
-
             }
-
         }
 
         Repeater {
@@ -286,9 +268,7 @@ Item {
                     origin.y: height / 2
                     angle: index % 5 === 0 ? (index * 6) + 45 : index * 6
                 }
-
             }
-
         }
 
         Repeater {
@@ -317,9 +297,7 @@ Item {
                     origin.y: height / 2 - heightFontOffest
                     angle: index * 30
                 }
-
             }
-
         }
 
         Image {
@@ -335,7 +313,6 @@ Item {
                 origin.y: hourSVG.height / 2
                 angle: (wallClock.time.getHours() * 30) + (wallClock.time.getMinutes() * 0.5)
             }
-
         }
 
         Image {
@@ -351,7 +328,6 @@ Item {
                 origin.y: minuteSVG.height / 2
                 angle: (wallClock.time.getMinutes() * 6) + (wallClock.time.getSeconds() * 6 / 60)
             }
-
         }
 
         Image {
@@ -368,9 +344,7 @@ Item {
                 origin.y: secondSVG.height / 2
                 angle: wallClock.time.getSeconds() * 6
             }
-
         }
-
     }
 
     Connections {
@@ -386,10 +360,8 @@ Item {
         function onDisplayAmbientLeft() {
             if (userColor === "")
                 currentColor = "";
-
         }
 
         target: compositor
     }
-
 }

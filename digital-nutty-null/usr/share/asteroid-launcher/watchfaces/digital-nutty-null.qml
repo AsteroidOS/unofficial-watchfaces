@@ -51,7 +51,6 @@ Item {
             pixelSize: root.maxSize * 0.5
             letterSpacing: -root.maxSize * 0.03
         }
-
     }
 
     // Hour numerals on inner rim — current at full opacity, neighbours fading
@@ -75,9 +74,7 @@ Item {
                 weight: dist === 0 ? Font.Medium : Font.Light
                 pixelSize: root.maxSize * 0.1
             }
-
         }
-
     }
 
     // Date — whisper below the minute
@@ -99,7 +96,6 @@ Item {
             pixelSize: root.maxSize * 0.054
             letterSpacing: root.maxSize * 0.012
         }
-
     }
 
     Connections {
@@ -117,5 +113,4 @@ Item {
         samples: 9
         color: "#80000000"
     }
-
 }

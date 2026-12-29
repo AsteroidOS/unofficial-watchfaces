@@ -72,7 +72,6 @@ Item {
                 ctx.font = "300 " + fontSize + px + fontFamily;
                 if (use12H.value)
                     ctx.fillText(text, centerX, centerY + verticalOffset);
-
             }
         }
 
@@ -89,13 +88,12 @@ Item {
                 ctx.fillText(wallClock.time.toLocaleString(Qt.locale(), "ddd dd MMM"), parent.width * 0.5, parent.height * 0.692);
             }
         }
-
     }
 
     Connections {
         function onTimeChanged() {
             if (!visible)
-                return ;
+                return;
 
             hourMinuteCanvas.requestPaint();
             dateCanvas.requestPaint();
@@ -114,5 +112,4 @@ Item {
 
         target: localeManager
     }
-
 }

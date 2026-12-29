@@ -31,7 +31,6 @@ Item {
                 radius: root.ledRadius / 2
                 color: 1 << index & modelData ? Qt.rgba(0.871, 0.165, 0.102, 1) : Qt.rgba(0.184, 0.184, 0.184, 0.5)
             }
-
         }
 
         Component {
@@ -43,7 +42,6 @@ Item {
                 radius: root.ledRadius / 2
                 color: 1 << index & modelData ? Qt.rgba(1, 0.549, 0.149, 1) : Qt.rgba(0.184, 0.184, 0.184, 0.5)
             }
-
         }
 
         Component {
@@ -55,7 +53,6 @@ Item {
                 radius: root.ledRadius / 2
                 color: 1 << index & modelData ? Qt.rgba(0.945, 0.769, 0.059, 1) : Qt.rgba(0.184, 0.184, 0.184, 0.5)
             }
-
         }
 
         Item {
@@ -77,9 +74,7 @@ Item {
                     pixelSize: parent.height / 3.9
                     family: "Digital-7 Mono"
                 }
-
             }
-
         }
 
         Item {
@@ -99,7 +94,6 @@ Item {
                         delegate: draw_led_hour
                         model: [led, led]
                     }
-
                 }
 
                 Column {
@@ -111,7 +105,6 @@ Item {
                         delegate: draw_led_hour
                         model: [led, led, led, led]
                     }
-
                 }
 
                 Column {
@@ -123,7 +116,6 @@ Item {
                         delegate: draw_led_minute
                         model: [led, led, led]
                     }
-
                 }
 
                 Column {
@@ -135,7 +127,6 @@ Item {
                         delegate: draw_led_minute
                         model: [led, led, led, led]
                     }
-
                 }
 
                 Column {
@@ -147,7 +138,6 @@ Item {
                         delegate: draw_led_second
                         model: [led, led, led]
                     }
-
                 }
 
                 Column {
@@ -159,9 +149,7 @@ Item {
                         delegate: draw_led_second
                         model: [led, led, led, led]
                     }
-
                 }
-
             }
 
             // flip layout vertically
@@ -173,11 +161,7 @@ Item {
                     y: 0
                     z: 0
                 }
-
             }
-
         }
-
     }
-
 }

@@ -121,7 +121,6 @@ Item {
                 bottom: parent.bottom
                 bottomMargin: parent.height / 4
             }
-
         }
 
         Canvas {
@@ -199,7 +198,6 @@ Item {
                 ctx.stroke();
             }
         }
-
     }
 
     Connections {
@@ -219,10 +217,8 @@ Item {
             }
             if (hourHand.hour !== hour)
                 hourHand.hour = hour;
-
         }
 
         target: wallClock
     }
-
 }

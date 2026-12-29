@@ -65,14 +65,12 @@ Item {
                 centerIn: parent
                 verticalCenterOffset: -parent.height * -0.85
             }
-
         }
 
         MouseArea {
             anchors.fill: parent
             onPressAndHold: asteroidLogo.visible = !asteroidLogo.visible
         }
-
     }
 
     Item {
@@ -148,9 +146,7 @@ Item {
                     origin.y: height / 2
                     angle: (index * 30)
                 }
-
             }
-
         }
 
         Text {
@@ -174,9 +170,7 @@ Item {
                 styleName: "Light"
                 letterSpacing: -root.width * 0.0018
             }
-
         }
-
     }
 
     Item {
@@ -269,11 +263,8 @@ Item {
                     family: "Teko"
                     styleName: "Regular"
                 }
-
             }
-
         }
-
     }
 
     Item {
@@ -304,7 +295,6 @@ Item {
                 samples: 13
                 color: Qt.rgba(0, 0, 0, 0.3)
             }
-
         }
 
         Image {
@@ -329,7 +319,6 @@ Item {
                 samples: 11
                 color: Qt.rgba(0, 0, 0, 0.2)
             }
-
         }
 
         Image {
@@ -355,9 +344,7 @@ Item {
                 samples: 17
                 color: Qt.rgba(0, 0, 0, 0.3)
             }
-
         }
-
     }
 
     layer.effect: DropShadow {
@@ -368,5 +355,4 @@ Item {
         samples: 8
         color: "#99000000"
     }
-
 }

@@ -59,7 +59,6 @@ Item {
                 bottom: parent.bottom
                 horizontalCenter: parent.horizontalCenter
             }
-
         }
 
         Canvas {
@@ -174,7 +173,6 @@ Item {
                 }
             }
         }
-
     }
 
     Connections {
@@ -199,5 +197,4 @@ Item {
 
         target: wallClock
     }
-
 }

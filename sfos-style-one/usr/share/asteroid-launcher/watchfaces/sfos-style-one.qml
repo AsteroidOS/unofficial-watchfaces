@@ -51,7 +51,6 @@ Item {
                 top: parent.top
                 horizontalCenter: parent.horizontalCenter
             }
-
         }
 
         Text {
@@ -72,7 +71,6 @@ Item {
                 top: hourDisplay.bottom
                 left: hourDisplay.left
             }
-
         }
 
         Text {
@@ -93,7 +91,6 @@ Item {
                 top: hourDisplay.bottom
                 right: hourDisplay.right
             }
-
         }
 
         Text {
@@ -114,9 +111,6 @@ Item {
                 top: dowDisplay.bottom
                 left: dowDisplay.left
             }
-
         }
-
     }
-
 }

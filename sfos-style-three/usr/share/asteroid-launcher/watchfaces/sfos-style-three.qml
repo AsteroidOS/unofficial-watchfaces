@@ -62,7 +62,6 @@ Item {
                     topMargin: -root.maxSize * 0.16
                     horizontalCenter: parent.horizontalCenter
                 }
-
             }
 
             Text {
@@ -81,7 +80,6 @@ Item {
                     bottomMargin: -root.maxSize * 0.16
                     horizontalCenter: parent.horizontalCenter
                 }
-
             }
 
             layer.effect: ShaderEffect {
@@ -89,7 +87,6 @@ Item {
 
                 fragmentShader: "../watchfaces-img/sfos-style-three.qsb"
             }
-
         }
 
         // cyan ghost text visible through the knockout — gives the SFOS glow effect
@@ -109,7 +106,6 @@ Item {
                 topMargin: -root.maxSize * 0.16
                 horizontalCenter: faceBox.horizontalCenter
             }
-
         }
 
         Text {
@@ -128,9 +124,6 @@ Item {
                 bottomMargin: -root.maxSize * 0.16
                 horizontalCenter: faceBox.horizontalCenter
             }
-
         }
-
     }
-
 }

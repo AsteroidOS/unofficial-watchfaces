@@ -128,11 +128,8 @@ Item {
                     family: root.displayFont
                     pixelSize: itemOffset === 0 ? root.tapeFontSize * 1.2 : itemOffset === -1 ? root.tapeFontSize * 1.2 * root.hourTransitionPhase + naturalSize * (1 - root.hourTransitionPhase) : naturalSize
                 }
-
             }
-
         }
-
     }
 
     // Minute tape: right column, scrolls upward — future minutes enter from below.
@@ -178,11 +175,8 @@ Item {
                     family: root.displayFont
                     pixelSize: itemOffset === 0 ? root.tapeFontSize * 1.2 : naturalSize
                 }
-
             }
-
         }
-
     }
 
     Connections {
@@ -211,5 +205,4 @@ Item {
         samples: 9
         color: "#80000000"
     }
-
 }

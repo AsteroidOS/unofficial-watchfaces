@@ -89,7 +89,6 @@ Item {
             MceChargerType {
                 id: mceChargerType
             }
-
         }
 
         Repeater {
@@ -145,9 +144,7 @@ Item {
                     width: 0.7907
                     height: 0.8307
                 }
-
             }
-
         }
 
         Item {
@@ -176,9 +173,7 @@ Item {
                     color: "#141414"
                     visible: dotMatrixTextMode ? decode.dotMatrixVisible[dotMatrixText[Math.floor(column / 6)]][row][column % 6] : false
                 }
-
             }
-
         }
 
         Repeater {
@@ -219,9 +214,7 @@ Item {
                     x: 208.322
                     y: 229.86
                 }
-
             }
-
         }
 
         ColorOverlay {
@@ -231,7 +224,5 @@ Item {
             visible: displayAmbient
             antialiasing: true
         }
-
     }
-
 }

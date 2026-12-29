@@ -24,7 +24,6 @@ Rectangle {
             radius: width * 0.5
             color: "red"
         }
-
     }
 
     Component {
@@ -44,13 +43,9 @@ Rectangle {
                         model: 5
                         delegate: dot
                     }
-
                 }
-
             }
-
         }
-
     }
 
     Component {
@@ -82,11 +77,8 @@ Rectangle {
                             model: 5
                             delegate: dot
                         }
-
                     }
-
                 }
-
             }
 
             Loader {
@@ -95,9 +87,7 @@ Rectangle {
 
                 sourceComponent: dotCols
             }
-
         }
-
     }
 
     Component {
@@ -111,9 +101,7 @@ Rectangle {
                 model: 2
                 delegate: dot
             }
-
         }
-
     }
 
     Row {
@@ -166,7 +154,5 @@ Rectangle {
 
             sourceComponent: digit
         }
-
     }
-
 }

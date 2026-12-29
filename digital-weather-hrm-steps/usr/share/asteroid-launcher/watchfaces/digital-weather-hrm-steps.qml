@@ -74,7 +74,6 @@ Item {
                 hour = hour % 12;
                 if (hour === 0)
                     hour = 12;
-
             }
             hourCanvas.hour = hour;
             hourCanvas.requestPaint();
@@ -88,10 +87,10 @@ Item {
             amPmCanvas.am = am;
             amPmCanvas.ap = wallClock.time.toLocaleString(Qt.locale("en_EN"), "AP");
             amPmCanvas.requestPaint();
-            burnInProtectionManager.widthOffset = Qt.binding(function() {
+            burnInProtectionManager.widthOffset = Qt.binding(function () {
                 return width * (nightstandMode.active ? 0.1 : 0.32);
             });
-            burnInProtectionManager.heightOffset = Qt.binding(function() {
+            burnInProtectionManager.heightOffset = Qt.binding(function () {
                 return height * (nightstandMode.active ? 0.1 : 0.7);
             });
         }
@@ -238,7 +237,6 @@ Item {
                             hrmSensorActive = !hrmSensorActive;
                         }
                     }
-
                 }
 
                 ColorOverlay {
@@ -314,7 +312,6 @@ Item {
                     visible: weatherBox.weatherSynced
                     name: WeatherIcons.getIconName(owmId.value)
                 }
-
             }
 
             Item {
@@ -381,11 +378,8 @@ Item {
                             stepSensorActive = !stepSensorActive;
                         }
                     }
-
                 }
-
             }
-
         }
 
         Item {
@@ -435,13 +429,9 @@ Item {
                             sweepAngle: segmentedArc.clockwise ? (segmentedArc.endFromStart / segmentedArc.segmentAmount) - segmentedArc.gap : -(segmentedArc.endFromStart / segmentedArc.segmentAmount) + segmentedArc.gap
                             moveToStart: true
                         }
-
                     }
-
                 }
-
             }
-
         }
 
         MceBatteryLevel {
@@ -458,7 +448,6 @@ Item {
                     hour = hour % 12;
                     if (hour === 0)
                         hour = 12;
-
                 }
                 if (hourCanvas.hour !== hour) {
                     hourCanvas.hour = hour;
@@ -489,7 +478,5 @@ Item {
 
             target: wallClock
         }
-
     }
-
 }

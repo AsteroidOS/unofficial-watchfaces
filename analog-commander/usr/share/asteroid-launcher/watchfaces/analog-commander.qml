@@ -61,9 +61,7 @@ Item {
                 origin.y: height / 2
                 angle: index * 6
             }
-
         }
-
     }
 
     Repeater {
@@ -91,9 +89,7 @@ Item {
                 origin.y: height / 2
                 angle: index * 6
             }
-
         }
-
     }
 
     Repeater {
@@ -121,9 +117,7 @@ Item {
                 x: Math.cos(angle) * (root.maxSize + width) * 0.445
                 y: Math.sin(angle) * (root.maxSize + height) * 0.388 + height * extraY[index]
             }
-
         }
-
     }
 
     Repeater {
@@ -157,9 +151,7 @@ Item {
                 origin.y: height / 2
                 angle: (index) * 6 + (south ? 180 : 0)
             }
-
         }
-
     }
 
     Image {
@@ -194,14 +186,12 @@ Item {
                 centerIn: parent
                 verticalCenterOffset: -parent.height * -1
             }
-
         }
 
         MouseArea {
             anchors.fill: parent
             onPressAndHold: asteroidLogo.visible = !asteroidLogo.visible
         }
-
     }
 
     Item {
@@ -276,9 +266,7 @@ Item {
                     origin.y: height / 2
                     angle: (index * 30)
                 }
-
             }
-
         }
 
         Text {
@@ -302,9 +290,7 @@ Item {
                 styleName: "Light"
                 letterSpacing: -root.maxSize * 0.0018
             }
-
         }
-
     }
 
     Item {
@@ -393,11 +379,8 @@ Item {
                     family: "Teko"
                     styleName: "Regular"
                 }
-
             }
-
         }
-
     }
 
     Item {
@@ -431,7 +414,6 @@ Item {
                 samples: 9
                 color: Qt.rgba(0, 0, 0, 0.2)
             }
-
         }
 
         Image {
@@ -457,7 +439,6 @@ Item {
                 samples: 9
                 color: Qt.rgba(0, 0, 0, 0.3)
             }
-
         }
 
         Image {
@@ -484,9 +465,7 @@ Item {
                 samples: 9
                 color: Qt.rgba(0, 0, 0, 0.3)
             }
-
         }
-
     }
 
     Connections {
@@ -511,5 +490,4 @@ Item {
         samples: 8
         color: "#99000000"
     }
-
 }

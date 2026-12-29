@@ -119,7 +119,6 @@ Item {
                     weight: Font.Light
                     pixelSize: watchfaceRoot.height * 0.2
                 }
-
             }
 
             Text {
@@ -132,7 +131,6 @@ Item {
                     weight: Font.Light
                     pixelSize: watchfaceRoot.height * 0.2
                 }
-
             }
 
             Text {
@@ -146,9 +144,7 @@ Item {
                     weight: Font.Light
                     pixelSize: watchfaceRoot.height * 0.2
                 }
-
             }
-
         }
 
         // Date below the horizon
@@ -169,9 +165,7 @@ Item {
                 pixelSize: watchfaceRoot.height * 0.036
                 letterSpacing: 4
             }
-
         }
-
     }
 
     Timer {
@@ -197,5 +191,4 @@ Item {
 
         target: wallClock
     }
-
 }

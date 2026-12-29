@@ -50,7 +50,6 @@ Item {
                     target: digitalDisplay
                     color: "black"
                 }
-
             }
 
             transitions: Transition {
@@ -61,9 +60,7 @@ Item {
                 ColorAnimation {
                     duration: 300
                 }
-
             }
-
         }
 
         Text {
@@ -91,7 +88,6 @@ Item {
                     target: dateDisplay
                     color: "black"
                 }
-
             }
 
             transitions: Transition {
@@ -102,9 +98,7 @@ Item {
                 ColorAnimation {
                     duration: 300
                 }
-
             }
-
         }
 
         Text {
@@ -132,7 +126,6 @@ Item {
                     target: apDisplay
                     color: "black"
                 }
-
             }
 
             transitions: Transition {
@@ -143,9 +136,7 @@ Item {
                 ColorAnimation {
                     duration: 300
                 }
-
             }
-
         }
 
         Text {
@@ -172,7 +163,6 @@ Item {
                     target: dowDisplay
                     color: "black"
                 }
-
             }
 
             transitions: Transition {
@@ -183,9 +173,7 @@ Item {
                 ColorAnimation {
                     duration: 300
                 }
-
             }
-
         }
 
         Image {
@@ -225,7 +213,6 @@ Item {
                         target: hourDots
                         color: "black"
                     }
-
                 }
 
                 transitions: Transition {
@@ -236,11 +223,8 @@ Item {
                     ColorAnimation {
                         duration: 300
                     }
-
                 }
-
             }
-
         }
 
         Repeater {
@@ -274,7 +258,6 @@ Item {
                         target: minuteStrokes
                         color: "black"
                     }
-
                 }
 
                 transitions: Transition {
@@ -285,11 +268,8 @@ Item {
                     ColorAnimation {
                         duration: 300
                     }
-
                 }
-
             }
-
         }
 
         Repeater {
@@ -317,7 +297,6 @@ Item {
                         target: hourNumbers
                         color: "black"
                     }
-
                 }
 
                 transitions: Transition {
@@ -328,11 +307,8 @@ Item {
                     ColorAnimation {
                         duration: 300
                     }
-
                 }
-
             }
-
         }
 
         Repeater {
@@ -368,7 +344,6 @@ Item {
                         target: hourStrokes
                         color: "black"
                     }
-
                 }
 
                 transitions: Transition {
@@ -379,11 +354,8 @@ Item {
                     ColorAnimation {
                         duration: 300
                     }
-
                 }
-
             }
-
         }
 
         Image {
@@ -400,7 +372,6 @@ Item {
                 origin.y: hourSVG.height / 2
                 angle: (wallClock.time.getHours() * 30) + (wallClock.time.getMinutes() * 0.5)
             }
-
         }
 
         Image {
@@ -417,7 +388,6 @@ Item {
                 origin.y: minuteSVG.height / 2
                 angle: (wallClock.time.getMinutes() * 6) + (wallClock.time.getSeconds() * 6 / 60)
             }
-
         }
 
         Image {
@@ -450,9 +420,7 @@ Item {
                 origin.y: secondSVG.height / 2
                 angle: (wallClock.time.getSeconds() * 6)
             }
-
         }
-
     }
 
     Connections {
@@ -468,10 +436,8 @@ Item {
         function onDisplayAmbientLeft() {
             if (userColor == "black")
                 currentColor = "black";
-
         }
 
         target: compositor
     }
-
 }

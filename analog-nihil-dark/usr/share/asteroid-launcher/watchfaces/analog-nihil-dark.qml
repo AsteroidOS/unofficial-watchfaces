@@ -37,7 +37,6 @@ Item {
                 origin.y: hourSVG.height / 2
                 angle: (wallClock.time.getHours() * 30) + (wallClock.time.getMinutes() * 0.5)
             }
-
         }
 
         Image {
@@ -53,7 +52,6 @@ Item {
                 origin.y: minuteSVG.height / 2
                 angle: (wallClock.time.getMinutes() * 6) + (wallClock.time.getSeconds() * 6 / 60)
             }
-
         }
 
         Image {
@@ -70,9 +68,6 @@ Item {
                 origin.y: secondSVG.height / 2
                 angle: (wallClock.time.getSeconds() * 6)
             }
-
         }
-
     }
-
 }

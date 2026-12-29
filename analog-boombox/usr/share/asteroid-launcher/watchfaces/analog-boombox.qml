@@ -47,7 +47,6 @@ Item {
                 origin.x: secondSVG.width / 2
                 origin.y: secondSVG.height / 2
             }
-
         }
 
         Image {
@@ -61,7 +60,6 @@ Item {
                 origin.x: minuteSVG.width / 2
                 origin.y: minuteSVG.height / 2
             }
-
         }
 
         Image {
@@ -75,7 +73,6 @@ Item {
                 origin.x: hourSVG.width / 2
                 origin.y: hourSVG.height / 2
             }
-
         }
 
         layer {
@@ -89,9 +86,7 @@ Item {
                 samples: 13
                 color: Qt.rgba(0, 0, 0, 0.4)
             }
-
         }
-
     }
 
     Text {
@@ -107,7 +102,6 @@ Item {
             family: "Dangrek"
             letterSpacing: -root.maxSize * 0.003
         }
-
     }
 
     Text {
@@ -123,7 +117,6 @@ Item {
             family: "Dangrek"
             letterSpacing: -root.maxSize * 0.003
         }
-
     }
 
     Item {
@@ -170,13 +163,8 @@ Item {
                         sweepAngle: segmentedArc.clockwise ? (segmentedArc.endFromStart / segmentedArc.segmentAmount) - segmentedArc.gap : -(segmentedArc.endFromStart / segmentedArc.segmentAmount) + segmentedArc.gap
                         moveToStart: true
                     }
-
                 }
-
             }
-
         }
-
     }
-
 }

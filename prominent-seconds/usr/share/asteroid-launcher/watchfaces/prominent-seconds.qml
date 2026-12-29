@@ -69,9 +69,7 @@ Item {
                 family: "Raleway"
                 styleName: "Regular"
             }
-
         }
-
     }
 
     Connections {
@@ -85,5 +83,4 @@ Item {
 
         target: wallClock
     }
-
 }

@@ -13,5 +13,4 @@ Item {
 
         onAzimuthChanged: parent.readingChanged()
     }
-
 }

@@ -59,7 +59,6 @@ Item {
                 width: parent.width * 0.005
                 height: parent.width * (index % majorMinuteTicksEvery === 0 ? 0.03 : 0.015)
             }
-
         }
 
         Repeater {
@@ -74,7 +73,6 @@ Item {
                 width: parent.width * 0.01
                 height: parent.width * 0.03
             }
-
         }
 
         Repeater {
@@ -106,9 +104,7 @@ Item {
                     family: "CPMono_v07"
                     styleName: "Plain"
                 }
-
             }
-
         }
 
         Image {
@@ -154,7 +150,6 @@ Item {
             textFormat: Text.RichText
             text: getDecimalHours(new Date()).toPrecision(5)
         }
-
     }
 
     Timer {
@@ -163,7 +158,7 @@ Item {
         running: !displayAmbient && visible
         repeat: true
         interval: getStandardMillisecondsToNextDecimalSecond()
-        onTriggered: function() {
+        onTriggered: function () {
             decimalHours.text = getDecimalHours(new Date()).toPrecision(5);
             // Math.max to prevent rapid double firing in case it fires just before the boundary
             interval = Math.max(100, getStandardMillisecondsToNextDecimalSecond());
@@ -173,7 +168,7 @@ Item {
     Connections {
         function onTimeChanged() {
             if (!visible)
-                return ;
+                return;
 
             logoRot.angle = getDecimalHours(wallClock.time) * 360 * revolutionsPerDay / decimalHoursPerStandardDay;
         }
@@ -213,7 +208,5 @@ Item {
             family: "CPMono_v07"
             styleName: "Plain"
         }
-
     }
-
 }

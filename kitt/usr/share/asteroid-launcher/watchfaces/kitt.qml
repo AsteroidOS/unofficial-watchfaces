@@ -56,7 +56,6 @@ Item {
                 bottom: parent.bottom
                 bottomMargin: parent.height * 0.05
             }
-
         }
 
         Item {
@@ -88,7 +87,6 @@ Item {
                     pixelSize: parent.width * 0.35
                     capitalization: Font.Capitalize
                 }
-
             }
 
             Text {
@@ -110,11 +108,8 @@ Item {
                     pixelSize: timeDisplay.font.pixelSize * 0.5
                     capitalization: Font.Capitalize
                 }
-
             }
-
         }
-
     }
 
     Item {
@@ -135,7 +130,6 @@ Item {
                 left: parent.left
                 bottom: parent.bottom
             }
-
         }
 
         Icon {
@@ -150,7 +144,6 @@ Item {
             rotation: 270
             visible: batteryChargeState.value === MceBatteryState.Charging
         }
-
     }
 
     Image {
@@ -220,5 +213,4 @@ Item {
             compassRotateImage.rotation = -reading.azimuth;
         }
     }
-
 }

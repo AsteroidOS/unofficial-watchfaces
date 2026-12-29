@@ -27,10 +27,10 @@ Item {
 
     anchors.fill: parent
     Component.onCompleted: {
-        burnInProtectionManager.widthOffset = Qt.binding(function() {
+        burnInProtectionManager.widthOffset = Qt.binding(function () {
             return width * (nightstandMode.active ? 0.08 : 0.2);
         });
-        burnInProtectionManager.heightOffset = Qt.binding(function() {
+        burnInProtectionManager.heightOffset = Qt.binding(function () {
             return height * (nightstandMode.active ? 0.08 : 0.2);
         });
     }
@@ -164,7 +164,6 @@ Item {
                 pixelSize: Qt.locale().name.substring(0, 2) === "fr" ? parent.height * 0.135 : Qt.locale().name.substring(0, 2) === "es" ? parent.height * 0.145 : parent.height * 0.15
                 weight: Font.Light
             }
-
         }
 
         Text {
@@ -187,7 +186,6 @@ Item {
             font {
                 pixelSize: parent.height * 0.07
             }
-
         }
 
         Item {
@@ -213,7 +211,6 @@ Item {
                     rightMargin: watchfaceRoot.height * 0.004
                     topMargin: watchfaceRoot.height * 0.005
                 }
-
             }
 
             Text {
@@ -235,11 +232,8 @@ Item {
                     family: "Roboto"
                     styleName: "Regular"
                 }
-
             }
-
         }
-
     }
 
     Item {
@@ -295,13 +289,9 @@ Item {
                         sweepAngle: segmentedArc.clockwise ? (segmentedArc.endFromStart / segmentedArc.segmentAmount) - segmentedArc.gap : -(segmentedArc.endFromStart / segmentedArc.segmentAmount) + segmentedArc.gap
                         moveToStart: true
                     }
-
                 }
-
             }
-
         }
-
     }
 
     MceBatteryLevel {
@@ -310,15 +300,14 @@ Item {
 
     Connections {
         function onChangesObserverChanged() {
-            timeDisplay.text = Qt.binding(function() {
+            timeDisplay.text = Qt.binding(function () {
                 return generateTime(wallClock.time);
             });
-            dateDisplay.text = Qt.binding(function() {
+            dateDisplay.text = Qt.binding(function () {
                 return wallClock.time.toLocaleString(Qt.locale(), "<b>ddd</b> d MMM");
             });
         }
 
         target: localeManager
     }
-
 }

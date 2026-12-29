@@ -45,7 +45,6 @@ Item {
                 centerIn: parent
                 verticalCenterOffset: -parent.height * 0.146
             }
-
         }
 
         Repeater {
@@ -86,9 +85,7 @@ Item {
                     origin.y: height / 2
                     angle: index * 6
                 }
-
             }
-
         }
 
         Repeater {
@@ -113,7 +110,6 @@ Item {
                 font.family: "Michroma"
                 text: (index === 0) ? "12" : index
             }
-
         }
 
         Repeater {
@@ -140,9 +136,7 @@ Item {
                     origin.y: height / 2
                     angle: ((hours * 5) + (minutes / 12)) * 6
                 }
-
             }
-
         }
 
         Repeater {
@@ -169,9 +163,7 @@ Item {
                     origin.y: height / 2
                     angle: minutes * 6
                 }
-
             }
-
         }
 
         Repeater {
@@ -198,9 +190,7 @@ Item {
                     origin.y: height / 2
                     angle: seconds * 6
                 }
-
             }
-
         }
 
         Rectangle {
@@ -244,9 +234,7 @@ Item {
                     origin.y: height / 2
                     angle: ((hours * 5) + (minutes / 12)) * 6
                 }
-
             }
-
         }
 
         Repeater {
@@ -277,9 +265,7 @@ Item {
                     origin.y: height / 2
                     angle: minutes * 6
                 }
-
             }
-
         }
 
         Repeater {
@@ -306,9 +292,7 @@ Item {
                     origin.y: height / 2
                     angle: seconds * 6
                 }
-
             }
-
         }
 
         Rectangle {
@@ -332,7 +316,5 @@ Item {
             height: parent.width * 0.05
             color: (hours > 6 && hours < 18) ? "whitesmoke" : "black"
         }
-
     }
-
 }

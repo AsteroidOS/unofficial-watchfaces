@@ -14,5 +14,4 @@ Item {
 
         onBpmChanged: parent.readingChanged()
     }
-
 }

@@ -69,9 +69,7 @@ Item {
                 startAngle: -90
                 sweepAngle: 360
             }
-
         }
-
     }
 
     // Minute progress arc — sweepAngle binding drives redraw automatically
@@ -94,9 +92,7 @@ Item {
                 startAngle: -90
                 sweepAngle: (wallClock.time.getMinutes() / 60) * 360
             }
-
         }
-
     }
 
     // Hour ring background track
@@ -119,9 +115,7 @@ Item {
                 startAngle: -90
                 sweepAngle: 360
             }
-
         }
-
     }
 
     // Hour progress arc — 0° at 12:00, full 360° at 12:00 again
@@ -144,9 +138,7 @@ Item {
                 startAngle: -90
                 sweepAngle: ((wallClock.time.getHours() % 12) * 60 + wallClock.time.getMinutes()) / 720 * 360
             }
-
         }
-
     }
 
     // Dot at hour hand tip — positioned imperatively from Connections
@@ -170,7 +162,6 @@ Item {
             family: "SlimSans"
             styleName: "Bold"
         }
-
     }
 
     // Dot at minute hand tip — positioned imperatively from Timer and Connections
@@ -197,7 +188,7 @@ Item {
     Connections {
         function onTimeChanged() {
             if (!visible)
-                return ;
+                return;
 
             var h = wallClock.time.getHours();
             var min = wallClock.time.getMinutes();
@@ -218,5 +209,4 @@ Item {
 
         target: wallClock
     }
-
 }

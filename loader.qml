@@ -42,8 +42,8 @@ ApplicationWindow {
     QtObject {
         id: compositor
 
-        signal displayAmbientEntered()
-        signal displayAmbientLeft()
+        signal displayAmbientEntered
+        signal displayAmbientLeft
     }
 
     // Headless capture: wait until the face has actually loaded, let bindings
@@ -62,10 +62,10 @@ ApplicationWindow {
         repeat: true
         onTriggered: {
             if (++settleTicks < 3)
-                return ;
+                return;
 
             running = false;
-            watchfaceDisplayFrame.grabToImage(function(result) {
+            watchfaceDisplayFrame.grabToImage(function (result) {
                 result.saveToFile(appRoot.nameOfWatchfaceToBeTested + "-trans.png");
                 Qt.quit();
             }, Qt.size(384, 384));
@@ -184,9 +184,7 @@ ApplicationWindow {
                                 previewButton.transSnapshots();
                             }
                         }
-
                     }
-
                 }
 
                 ColumnLayout {
@@ -243,7 +241,6 @@ ApplicationWindow {
                             ToolTip.delay: 600
                             ToolTip.text: qsTr("Overlay the upstream gallery thumbnail to align positions")
                         }
-
                     }
 
                     RowLayout {
@@ -276,7 +273,6 @@ ApplicationWindow {
                             ToolTip.text: qsTr("Set a custom time by draging the tumblers or use the mouse wheel above them")
                             checked: false
                         }
-
                     }
 
                     RowLayout {
@@ -303,7 +299,6 @@ ApplicationWindow {
                                         horizontalAlignment: Text.AlignHCenter
                                         verticalAlignment: Text.AlignVCenter
                                     }
-
                                 }
 
                                 Tumbler {
@@ -323,11 +318,8 @@ ApplicationWindow {
                                         horizontalAlignment: Text.AlignHCenter
                                         verticalAlignment: Text.AlignVCenter
                                     }
-
                                 }
-
                             }
-
                         }
 
                         Frame {
@@ -345,7 +337,6 @@ ApplicationWindow {
                                         property: "currentIndex"
                                         rotationScale: appRoot.mouseWheelScale
                                     }
-
                                 }
 
                                 Tumbler {
@@ -359,7 +350,6 @@ ApplicationWindow {
                                         property: "currentIndex"
                                         rotationScale: appRoot.mouseWheelScale
                                     }
-
                                 }
 
                                 Tumbler {
@@ -373,15 +363,10 @@ ApplicationWindow {
                                         property: "currentIndex"
                                         rotationScale: appRoot.mouseWheelScale
                                     }
-
                                 }
-
                             }
-
                         }
-
                     }
-
                 }
 
                 Frame {
@@ -413,7 +398,6 @@ ApplicationWindow {
                                     implicitHeight: 8
                                     color: "brown"
                                 }
-
                             }
 
                             Text {
@@ -425,15 +409,12 @@ ApplicationWindow {
                                 text: "100"
                                 anchors.right: parent.right
                             }
-
                         }
 
                         Text {
                             text: batteryCharge.value.toFixed(0)
                         }
-
                     }
-
                 }
 
                 Frame {
@@ -465,7 +446,6 @@ ApplicationWindow {
                                     implicitHeight: 8
                                     color: "brown"
                                 }
-
                             }
 
                             Text {
@@ -477,15 +457,12 @@ ApplicationWindow {
                                 text: heartRate.to
                                 anchors.right: parent.right
                             }
-
                         }
 
                         Text {
                             text: heartRate.value.toFixed(0)
                         }
-
                     }
-
                 }
 
                 Frame {
@@ -517,7 +494,6 @@ ApplicationWindow {
                                     implicitHeight: 8
                                     color: "brown"
                                 }
-
                             }
 
                             Text {
@@ -529,15 +505,12 @@ ApplicationWindow {
                                 text: compassAzimuth.to
                                 anchors.right: parent.right
                             }
-
                         }
 
                         Text {
                             text: compassAzimuth.value.toFixed(0)
                         }
-
                     }
-
                 }
 
                 Frame {
@@ -569,7 +542,6 @@ ApplicationWindow {
                                     implicitHeight: 8
                                     color: "brown"
                                 }
-
                             }
 
                             Text {
@@ -581,23 +553,18 @@ ApplicationWindow {
                                 text: "1.0"
                                 anchors.right: parent.right
                             }
-
                         }
 
                         Text {
                             text: featureSlider.value.toFixed(3)
                         }
-
                     }
-
                 }
-
             }
 
             background: Rectangle {
                 color: "lightblue"
             }
-
         }
 
         Rectangle {
@@ -606,7 +573,7 @@ ApplicationWindow {
             function snapshot(suffix) {
                 var refWasOn = referenceCheckBox.checked;
                 referenceCheckBox.checked = false;
-                watchfaceDisplayFrame.grabToImage(function(result) {
+                watchfaceDisplayFrame.grabToImage(function (result) {
                     result.saveToFile(appRoot.nameOfWatchfaceToBeTested + suffix);
                     referenceCheckBox.checked = refWasOn;
                 }, Qt.size(640, 640));
@@ -663,9 +630,7 @@ ApplicationWindow {
                         height: frame.height
                         radius: frame.width / 2
                     }
-
                 }
-
             }
 
             Item {
@@ -694,11 +659,7 @@ ApplicationWindow {
                     repeat: true
                     onTriggered: wallClock.time = wallClock.getDisplayTime()
                 }
-
             }
-
         }
-
     }
-
 }

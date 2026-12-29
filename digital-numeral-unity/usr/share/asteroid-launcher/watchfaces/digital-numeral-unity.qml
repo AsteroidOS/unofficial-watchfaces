@@ -28,7 +28,6 @@ Item {
             right: root.horizontalCenter
             rightMargin: leftrightMargin
         }
-
     }
 
     Image {
@@ -43,7 +42,6 @@ Item {
             left: root.horizontalCenter
             leftMargin: leftrightMargin
         }
-
     }
 
     Image {
@@ -58,7 +56,6 @@ Item {
             right: root.horizontalCenter
             rightMargin: leftrightMargin
         }
-
     }
 
     Image {
@@ -73,7 +70,6 @@ Item {
             left: root.horizontalCenter
             leftMargin: leftrightMargin
         }
-
     }
 
     layer.effect: DropShadow {
@@ -84,5 +80,4 @@ Item {
         samples: 9
         color: Qt.rgba(0, 255, 255, 0.5)
     }
-
 }

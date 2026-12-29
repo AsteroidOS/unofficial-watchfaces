@@ -238,7 +238,6 @@ Item {
                 ctx.fillText(dateText, width / 2, height / 1.975);
             }
         }
-
     }
 
     Connections {
@@ -267,5 +266,4 @@ Item {
 
         target: wallClock
     }
-
 }

@@ -55,9 +55,7 @@ Item {
                     origin.y: height / 2
                     angle: (index) * 30
                 }
-
             }
-
         }
 
         Image {
@@ -73,7 +71,6 @@ Item {
                 origin.x: hourSVG.width / 2
                 origin.y: hourSVG.height / 2
             }
-
         }
 
         Image {
@@ -89,7 +86,6 @@ Item {
                 origin.x: minuteSVG.width / 2
                 origin.y: minuteSVG.height / 2
             }
-
         }
 
         Image {
@@ -106,9 +102,7 @@ Item {
                 origin.x: secondSVG.width / 2
                 origin.y: secondSVG.height / 2
             }
-
         }
-
     }
 
     Timer {
@@ -124,7 +118,7 @@ Item {
     Connections {
         function onTimeChanged() {
             if (!visible)
-                return ;
+                return;
 
             var h = wallClock.time.getHours();
             var min = wallClock.time.getMinutes();
@@ -134,5 +128,4 @@ Item {
 
         target: wallClock
     }
-
 }

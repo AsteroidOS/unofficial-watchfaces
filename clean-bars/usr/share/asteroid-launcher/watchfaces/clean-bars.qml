@@ -123,7 +123,6 @@ Item {
                 bottomMargin: -parent.height * 0.029
                 horizontalCenter: parent.horizontalCenter
             }
-
         }
 
         Text {
@@ -140,7 +139,5 @@ Item {
             x: parent.width / 6.5 * 5 - width / 2
             text: wallClock.time.toLocaleString(Qt.locale(), "ss")
         }
-
     }
-
 }

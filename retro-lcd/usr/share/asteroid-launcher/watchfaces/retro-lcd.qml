@@ -14,7 +14,6 @@ Item {
             horizontalCenter: parent.horizontalCenter
             verticalCenter: parent.verticalCenter
         }
-
     }
 
     Canvas {
@@ -62,7 +61,6 @@ Item {
                 }
                 if (ourTime == 0)
                     ourTime = 12;
-
             } else {
                 ctx.textAlign = "center";
                 ctx.font = "bold " + fontSizeCalc(11) + "px " + "Roboto";
@@ -103,5 +101,4 @@ Item {
 
         target: wallClock
     }
-
 }

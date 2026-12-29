@@ -62,11 +62,8 @@ Item {
                         x: hourStrokes.width / 2
                         y: hourStrokes.height / 2 + hourStrokes.height * 0.42
                     }
-
                 }
-
             }
-
         }
 
         layer {
@@ -80,9 +77,7 @@ Item {
                 samples: 13
                 color: Qt.rgba(0, 0, 0, 0.4)
             }
-
         }
-
     }
 
     Item {
@@ -109,7 +104,6 @@ Item {
                     x: hourHand.width / 2
                     y: hourHand.height / 2 - hourHand.height * 0.28
                 }
-
             }
 
             ShapePath {
@@ -140,9 +134,7 @@ Item {
                     x: hourHand.width / 2 - hourHand.width * 0.0612
                     y: hourHand.height / 2 - hourHand.height * 0.3304
                 }
-
             }
-
         }
 
         layer {
@@ -156,9 +148,7 @@ Item {
                 samples: 25
                 color: Qt.rgba(0, 0, 0, 0.4)
             }
-
         }
-
     }
 
     Item {
@@ -185,7 +175,6 @@ Item {
                     x: minuteHand.width / 2
                     y: minuteHand.height / 2 - minuteHand.height * 0.405
                 }
-
             }
 
             ShapePath {
@@ -216,9 +205,7 @@ Item {
                     x: minuteHand.width / 2 - minuteHand.width * 0.0339
                     y: minuteHand.height / 2 - minuteHand.height * 0.4307
                 }
-
             }
-
         }
 
         layer {
@@ -232,9 +219,7 @@ Item {
                 samples: 25
                 color: Qt.rgba(0, 0, 0, 0.4)
             }
-
         }
-
     }
 
     Item {
@@ -262,11 +247,8 @@ Item {
                     x: secondHand.width / 2
                     y: secondHand.height / 2 - secondHand.height * 0.432
                 }
-
             }
-
         }
-
     }
 
     Image {
@@ -288,9 +270,6 @@ Item {
                 samples: 25
                 color: Qt.rgba(0, 0, 0, 0.65)
             }
-
         }
-
     }
-
 }

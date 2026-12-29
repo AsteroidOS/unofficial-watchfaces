@@ -28,7 +28,6 @@ Item {
             height: root.radius * 1.5
             color: 1 << index & modelData ? Qt.rgba(0.98, 0.651, 0.196, 0.9) : Qt.rgba(0, 0, 0, 0.25)
         }
-
     }
 
     Component {
@@ -39,7 +38,6 @@ Item {
             height: root.radius * 1.5
             color: 1 << index & modelData ? Qt.rgba(0.016, 0.667, 0.988, 0.9) : Qt.rgba(0, 0, 0, 0.25)
         }
-
     }
 
     Item {
@@ -59,9 +57,7 @@ Item {
                     delegate: draw_led_minute
                     model: [led, led, led, led, led, led]
                 }
-
             }
-
         }
 
         transform: Rotation {
@@ -72,9 +68,7 @@ Item {
                 y: 0
                 z: 1
             }
-
         }
-
     }
 
     Item {
@@ -94,9 +88,7 @@ Item {
                     delegate: draw_led_hour
                     model: [led, led, led, led, led, led]
                 }
-
             }
-
         }
 
         transform: Rotation {
@@ -107,9 +99,7 @@ Item {
                 y: 0
                 z: 1
             }
-
         }
-
     }
 
     Item {
@@ -135,7 +125,6 @@ Item {
                 verticalCenterOffset: parent.height * 0.03
                 horizontalCenterOffset: -parent.height * 0.235 + hoffset
             }
-
         }
 
         Text {
@@ -155,9 +144,6 @@ Item {
                 verticalCenterOffset: parent.height * 0.03
                 horizontalCenterOffset: parent.height * 0.235 + hoffset
             }
-
         }
-
     }
-
 }

@@ -36,26 +36,30 @@ Item {
     property double arctimefontsize: wrapper.height * 0.078
     property double arcdatefontsize: wrapper.height / 16
     property double arctextbgz: 0
-    property var arcsData: function() {
-        return [{
-            "key": 'hours',
-            "size": arcwidth * 0.5,
-            "lineWidth": arcwidth * 0.12,
-            "colorCircle": watchFace.arccolor,
-            "opacity": 1
-        }, {
-            "key": 'minutes',
-            "size": arcwidth * 0.75,
-            "lineWidth": arcwidth * 0.12,
-            "colorCircle": watchFace.arccolor,
-            "opacity": 0.85
-        }, {
-            "key": 'seconds',
-            "size": arcwidth,
-            "lineWidth": arcwidth * 0.12,
-            "colorCircle": watchFace.arccolor,
-            "opacity": 0.7
-        }];
+    property var arcsData: function () {
+        return [
+            {
+                "key": 'hours',
+                "size": arcwidth * 0.5,
+                "lineWidth": arcwidth * 0.12,
+                "colorCircle": watchFace.arccolor,
+                "opacity": 1
+            },
+            {
+                "key": 'minutes',
+                "size": arcwidth * 0.75,
+                "lineWidth": arcwidth * 0.12,
+                "colorCircle": watchFace.arccolor,
+                "opacity": 0.85
+            },
+            {
+                "key": 'seconds',
+                "size": arcwidth,
+                "lineWidth": arcwidth * 0.12,
+                "colorCircle": watchFace.arccolor,
+                "opacity": 0.7
+            }
+        ];
     }
 
     Item {
@@ -135,13 +139,9 @@ Item {
                             position: 1
                             color: watchFace.arcbatterylowcolor
                         }
-
                     }
-
                 }
-
             }
-
         }
 
         Text {
@@ -190,7 +190,6 @@ Item {
             model: ListModel {
                 id: model
             }
-
         }
 
         Component {
@@ -271,7 +270,6 @@ Item {
 
                     if (data.key)
                         arcItem.key = data.key;
-
                 }
 
                 Component.onCompleted: {
@@ -291,7 +289,7 @@ Item {
                     rotation: -90 + arcItem.arcOffset
                     onPaint: {
                         if (parent.arcEnd === parent.cachedArcEnd)
-                            return ;
+                            return;
 
                         parent.cachedArcEnd = parent.arcEnd;
                         var ctx = getContext("2d");
@@ -365,7 +363,6 @@ Item {
                         duration: arcItem.animationDuration
                         easing.type: Easing.InOutCubic
                     }
-
                 }
 
                 Behavior on arcEnd {
@@ -377,17 +374,12 @@ Item {
                         duration: arcItem.animationDuration
                         easing.type: Easing.InOutCubic
                     }
-
                 }
-
             }
-
         }
-
     }
 
     MceBatteryLevel {
         id: batteryChargePercentage
     }
-
 }

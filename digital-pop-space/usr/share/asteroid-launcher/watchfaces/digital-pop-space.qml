@@ -58,7 +58,6 @@ Item {
                 samples: 9
                 color: "#FFFF5C"
             }
-
         }
 
         Text {
@@ -82,7 +81,6 @@ Item {
                 styleName: "Light"
                 letterSpacing: -root.maxSize * 0.0034
             }
-
         }
 
         Text {
@@ -106,7 +104,6 @@ Item {
                 styleName: "Light"
                 letterSpacing: -root.maxSize * 0.0034
             }
-
         }
 
         Text {
@@ -141,7 +138,6 @@ Item {
                 samples: 9
                 color: "#ffff19a6"
             }
-
         }
 
         Item {
@@ -169,11 +165,7 @@ Item {
                     radius: width / 2
                     visible: false
                 }
-
             }
-
         }
-
     }
-
 }

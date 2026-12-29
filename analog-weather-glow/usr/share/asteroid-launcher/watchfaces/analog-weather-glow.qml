@@ -126,9 +126,7 @@ Item {
                     sweepAngle: chargeArc.angle
                     moveToStart: false
                 }
-
             }
-
         }
 
         Text {
@@ -150,9 +148,7 @@ Item {
                 family: "Noto Sans"
                 styleName: "Condensed Light"
             }
-
         }
-
     }
 
     Repeater {
@@ -178,9 +174,7 @@ Item {
                 origin.y: height / 2
                 angle: (index) * 6
             }
-
         }
-
     }
 
     Repeater {
@@ -212,9 +206,7 @@ Item {
                 origin.y: height / 2
                 angle: index === 6 ? 0 : ([4, 5, 7, 8].includes(index)) ? (index * 30) + 180 : index * 30
             }
-
         }
-
     }
 
     Item {
@@ -246,14 +238,12 @@ Item {
                 family: "Barlow"
                 styleName: "Bold"
             }
-
         }
 
         MouseArea {
             anchors.fill: hourModeSwitch
             onClicked: hourSVG.toggle24h = !hourSVG.toggle24h
         }
-
     }
 
     Item {
@@ -287,7 +277,6 @@ Item {
                 styleName: "Regular"
                 letterSpacing: -parent.width * 0.001
             }
-
         }
 
         Text {
@@ -308,7 +297,6 @@ Item {
                 styleName: "Light"
                 letterSpacing: -parent.width * 0.001
             }
-
         }
 
         Text {
@@ -330,9 +318,7 @@ Item {
                 family: "Noto Sans"
                 styleName: "Condensed"
             }
-
         }
-
     }
 
     Item {
@@ -369,7 +355,6 @@ Item {
                 anchors.fill: parent
                 onClicked: hrmSensorActive = !hrmSensorActive
             }
-
         }
 
         Icon {
@@ -386,7 +371,6 @@ Item {
                 verticalCenterOffset: hrmSwitch.width * 0.02
                 horizontalCenterOffset: hrmSwitch.width * 0.02
             }
-
         }
 
         // ColorOverlay depends on import QtGraphicalEffects 1.15
@@ -396,7 +380,6 @@ Item {
             visible: hrmSensorActive
             color: customRed
         }
-
     }
 
     Item {
@@ -482,7 +465,6 @@ Item {
                 border.width: innerArcLineWidth
                 border.color: boxColor
             }
-
         }
 
         Icon {
@@ -499,7 +481,6 @@ Item {
                 centerIn: parent
                 verticalCenterOffset: -parent.height * 0.155
             }
-
         }
 
         Label {
@@ -523,9 +504,7 @@ Item {
                 styleName: weatherBox.weatherSynced ? "Medium" : "Bold"
                 pixelSize: parent.width * (weatherBox.weatherSynced ? 0.3 : 0.14)
             }
-
         }
-
     }
 
     Item {
@@ -571,7 +550,6 @@ Item {
                 border.width: innerArcLineWidth
                 border.color: boxColor
             }
-
         }
 
         Text {
@@ -591,7 +569,6 @@ Item {
                 family: "Barlow"
                 styleName: "Bold"
             }
-
         }
 
         Text {
@@ -610,7 +587,6 @@ Item {
                 family: "Noto Sans"
                 styleName: "Condensed"
             }
-
         }
 
         Text {
@@ -630,9 +606,7 @@ Item {
                 family: "Barlow"
                 styleName: "Bold"
             }
-
         }
-
     }
 
     Item {
@@ -686,7 +660,6 @@ Item {
                 border.width: innerArcLineWidth
                 border.color: "#33ffffff"
             }
-
         }
 
         Text {
@@ -706,7 +679,6 @@ Item {
                 family: "Barlow"
                 styleName: "Bold"
             }
-
         }
 
         Text {
@@ -725,7 +697,6 @@ Item {
                 family: "Noto Sans"
                 styleName: "Condensed"
             }
-
         }
 
         Text {
@@ -747,9 +718,7 @@ Item {
                 family: "Barlow"
                 styleName: "Bold"
             }
-
         }
-
     }
 
     Item {
@@ -795,7 +764,6 @@ Item {
                 anchors.fill: parent
                 onClicked: btStatus.powered = !btStatus.powered
             }
-
         }
 
         Icon {
@@ -810,9 +778,7 @@ Item {
                 centerIn: parent
                 verticalCenterOffset: parent.width * 0.01
             }
-
         }
-
     }
 
     Item {
@@ -860,7 +826,6 @@ Item {
                 anchors.fill: parent
                 onClicked: wifiStatus.powered = !wifiStatus.powered
             }
-
         }
 
         Icon {
@@ -875,9 +840,7 @@ Item {
                 centerIn: parent
                 verticalCenterOffset: parent.width * 0.03
             }
-
         }
-
     }
 
     Item {
@@ -937,7 +900,6 @@ Item {
                 centerIn: parent
                 verticalCenterOffset: -parent.height * 0.26
             }
-
         }
 
         Text {
@@ -956,7 +918,6 @@ Item {
                 family: "Noto Sans"
                 styleName: "Condensed"
             }
-
         }
 
         Text {
@@ -976,9 +937,7 @@ Item {
                 family: "Barlow"
                 styleName: "Bold"
             }
-
         }
-
     }
 
     Item {
@@ -1006,7 +965,6 @@ Item {
                 origin.y: hourSVG.height / 2
                 angle: hourSVG.toggle24h ? (wallClock.time.getHours() * 15) + (wallClock.time.getMinutes() * 0.25) : (wallClock.time.getHours() * 30) + (wallClock.time.getMinutes() * 0.5)
             }
-
         }
 
         Image {
@@ -1024,7 +982,6 @@ Item {
                 origin.y: minuteSVG.height / 2
                 angle: (wallClock.time.getMinutes() * 6) + (wallClock.time.getSeconds() * 6 / 60)
             }
-
         }
 
         Image {
@@ -1043,9 +1000,7 @@ Item {
                 origin.y: secondSVG.height / 2
                 angle: wallClock.time.getSeconds() * 6
             }
-
         }
-
     }
 
     Connections {
@@ -1055,5 +1010,4 @@ Item {
 
         target: compositor
     }
-
 }

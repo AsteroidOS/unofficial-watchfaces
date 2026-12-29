@@ -46,7 +46,6 @@ Item {
         phase = 1;
         if (!idle && visible)
             wake.restart();
-
     }
     onVisibleChanged: {
         if (!visible) {
@@ -87,7 +86,6 @@ Item {
                 onCheckedChanged: {
                     if (initialized && checked !== Boolean(artworkPreference.value))
                         artworkPreference.value = checked;
-
                 }
 
                 Connections {
@@ -97,11 +95,8 @@ Item {
 
                     target: artworkPreference
                 }
-
             }
-
         }
-
     }
 
     NumberAnimation {
@@ -156,9 +151,7 @@ Item {
                         x: 0
                         y: dial.height
                     }
-
                 }
-
             }
 
             Rectangle {
@@ -175,7 +168,6 @@ Item {
                     horizontalCenterOffset: -dial.width * 0.2275
                     verticalCenterOffset: -dial.height * 0.2
                 }
-
             }
 
             Text {
@@ -203,7 +195,6 @@ Item {
                     origin.x: hourDigits.width / 2
                     xScale: Math.min(1, dial.width * 0.455 / Math.max(1, hourDigits.width))
                 }
-
             }
 
             Repeater {
@@ -226,11 +217,8 @@ Item {
                             top: parent.top
                             topMargin: dial.height * 0.03
                         }
-
                     }
-
                 }
-
             }
 
             Item {
@@ -249,7 +237,6 @@ Item {
                         horizontalCenter: parent.horizontalCenter
                         bottom: parent.verticalCenter
                     }
-
                 }
 
                 Rectangle {
@@ -262,9 +249,7 @@ Item {
                         horizontalCenter: parent.horizontalCenter
                         bottom: parent.verticalCenter
                     }
-
                 }
-
             }
 
             Rectangle {
@@ -294,9 +279,7 @@ Item {
                         bold: true
                         pixelSize: Math.max(1, Math.round(dial.width * 0.0575))
                     }
-
                 }
-
             }
 
             Rectangle {
@@ -331,9 +314,7 @@ Item {
                     bold: true
                     pixelSize: Math.max(1, Math.round(dial.width * 0.05))
                 }
-
             }
-
         }
 
         Item {
@@ -364,7 +345,6 @@ Item {
                     bold: true
                     pixelSize: Math.max(1, Math.round(dial.width * 0.15))
                 }
-
             }
 
             Rectangle {
@@ -391,13 +371,9 @@ Item {
                         horizontalCenter: parent.horizontalCenter
                         horizontalCenterOffset: parent.width * (face.minute / 59 - 0.5)
                     }
-
                 }
-
             }
-
         }
-
     }
 
     MouseArea {
@@ -405,13 +381,12 @@ Item {
         enabled: !face.idle
         preventStealing: false
         propagateComposedEvents: true
-        onClicked: (mouse) => {
+        onClicked: mouse => {
             mouse.accepted = false;
         }
-        onDoubleClicked: (mouse) => {
+        onDoubleClicked: mouse => {
             mouse.accepted = false;
         }
         onPressAndHold: artworkPreference.value = !face.artworkEnabled
     }
-
 }
