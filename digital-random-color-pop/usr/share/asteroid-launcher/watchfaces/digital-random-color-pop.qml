@@ -46,7 +46,6 @@ Item {
             samples: 7
             color: Qt.rgba(0, 0, 0, 0.6)
         }
-
     }
 
     Image {
@@ -72,7 +71,6 @@ Item {
             samples: 7
             color: Qt.rgba(0, 0, 0, 0.6)
         }
-
     }
 
     Image {
@@ -98,7 +96,6 @@ Item {
             samples: 7
             color: Qt.rgba(0, 0, 0, 0.6)
         }
-
     }
 
     Image {
@@ -124,7 +121,6 @@ Item {
             samples: 7
             color: Qt.rgba(0, 0, 0, 0.6)
         }
-
     }
 
     Image {
@@ -140,7 +136,6 @@ Item {
             verticalCenterOffset: parent.width * 0.012 + verticalDateOffset
             horizontalCenterOffset: -parent.width * 0.232 + horizontalDateOffset
         }
-
     }
 
     Image {
@@ -156,7 +151,6 @@ Item {
             verticalCenterOffset: parent.width * 0.012 + verticalDateOffset
             horizontalCenterOffset: -parent.width * 0.17 + horizontalDateOffset
         }
-
     }
 
     Image {
@@ -172,7 +166,6 @@ Item {
             verticalCenterOffset: parent.width * 0.114 + verticalDateOffset
             horizontalCenterOffset: -parent.width * 0.232 + horizontalDateOffset
         }
-
     }
 
     Image {
@@ -188,7 +181,6 @@ Item {
             verticalCenterOffset: parent.width * 0.114 + verticalDateOffset
             horizontalCenterOffset: -parent.width * 0.17 + horizontalDateOffset
         }
-
     }
 
     Image {
@@ -233,11 +225,9 @@ Item {
                         duration: 1000
                         easing.type: Easing.InCubic
                     }
-
                 }
 
-                PropertyAction {
-                }
+                PropertyAction {}
 
                 ParallelAnimation {
                     NumberAnimation {
@@ -255,13 +245,9 @@ Item {
                         duration: 1000
                         easing.type: Easing.OutCubic
                     }
-
                 }
-
             }
-
         }
-
     }
 
     Image {
@@ -306,11 +292,9 @@ Item {
                         duration: 1000
                         easing.type: Easing.InCubic
                     }
-
                 }
 
-                PropertyAction {
-                }
+                PropertyAction {}
 
                 ParallelAnimation {
                     NumberAnimation {
@@ -328,13 +312,9 @@ Item {
                         duration: 1000
                         easing.type: Easing.OutCubic
                     }
-
                 }
-
             }
-
         }
-
     }
 
     Image {
@@ -380,11 +360,9 @@ Item {
                         duration: 1000
                         easing.type: Easing.InCubic
                     }
-
                 }
 
-                PropertyAction {
-                }
+                PropertyAction {}
 
                 ParallelAnimation {
                     NumberAnimation {
@@ -402,13 +380,9 @@ Item {
                         duration: 1000
                         easing.type: Easing.OutCubic
                     }
-
                 }
-
             }
-
         }
-
     }
 
     Image {
@@ -455,11 +429,9 @@ Item {
                         duration: 1000
                         easing.type: Easing.InCubic
                     }
-
                 }
 
-                PropertyAction {
-                }
+                PropertyAction {}
 
                 ParallelAnimation {
                     NumberAnimation {
@@ -477,13 +449,9 @@ Item {
                         duration: 1000
                         easing.type: Easing.OutCubic
                     }
-
                 }
-
             }
-
         }
-
     }
 
     Image {
@@ -519,11 +487,9 @@ Item {
                         duration: 1000
                         easing.type: Easing.InCubic
                     }
-
                 }
 
-                PropertyAction {
-                }
+                PropertyAction {}
 
                 ParallelAnimation {
                     NumberAnimation {
@@ -541,13 +507,9 @@ Item {
                         duration: 1000
                         easing.type: Easing.OutCubic
                     }
-
                 }
-
             }
-
         }
-
     }
 
     Image {
@@ -583,11 +545,9 @@ Item {
                         duration: 1000
                         easing.type: Easing.InCubic
                     }
-
                 }
 
-                PropertyAction {
-                }
+                PropertyAction {}
 
                 ParallelAnimation {
                     NumberAnimation {
@@ -605,13 +565,9 @@ Item {
                         duration: 1000
                         easing.type: Easing.OutCubic
                     }
-
                 }
-
             }
-
         }
-
     }
 
     Image {
@@ -647,11 +603,9 @@ Item {
                         duration: 1000
                         easing.type: Easing.InCubic
                     }
-
                 }
 
-                PropertyAction {
-                }
+                PropertyAction {}
 
                 ParallelAnimation {
                     NumberAnimation {
@@ -669,13 +623,9 @@ Item {
                         duration: 1000
                         easing.type: Easing.OutCubic
                     }
-
                 }
-
             }
-
         }
-
     }
 
     Image {
@@ -711,11 +661,9 @@ Item {
                         duration: 1000
                         easing.type: Easing.InCubic
                     }
-
                 }
 
-                PropertyAction {
-                }
+                PropertyAction {}
 
                 ParallelAnimation {
                     NumberAnimation {
@@ -733,13 +681,9 @@ Item {
                         duration: 1000
                         easing.type: Easing.OutCubic
                     }
-
                 }
-
             }
-
         }
-
     }
 
     Text {
@@ -773,7 +717,6 @@ Item {
             samples: 13
             color: Qt.rgba(0, 0, 0, 0.8)
         }
-
     }
 
     Text {
@@ -807,7 +750,6 @@ Item {
             samples: 13
             color: Qt.rgba(0, 0, 0, 0.8)
         }
-
     }
 
     LinearGradient {
@@ -827,18 +769,14 @@ Item {
                     ColorAnimation {
                         duration: 1800
                     }
-
                 }
-
             }
 
             GradientStop {
                 position: 1
                 color: "#00000000"
             }
-
         }
-
     }
 
     LinearGradient {
@@ -858,18 +796,14 @@ Item {
                     ColorAnimation {
                         duration: 1800
                     }
-
                 }
-
             }
 
             GradientStop {
                 position: 1
                 color: "#00000000"
             }
-
         }
-
     }
 
     LinearGradient {
@@ -889,18 +823,14 @@ Item {
                     ColorAnimation {
                         duration: 1800
                     }
-
                 }
-
             }
 
             GradientStop {
                 position: 1
                 color: "#00000000"
             }
-
         }
-
     }
 
     LinearGradient {
@@ -920,18 +850,14 @@ Item {
                     ColorAnimation {
                         duration: 1800
                     }
-
                 }
-
             }
 
             GradientStop {
                 position: 1
                 color: "#00000000"
             }
-
         }
-
     }
 
     LinearGradient {
@@ -951,18 +877,14 @@ Item {
                     ColorAnimation {
                         duration: 1800
                     }
-
                 }
-
             }
 
             GradientStop {
                 position: 1
                 color: "#00000000"
             }
-
         }
-
     }
 
     LinearGradient {
@@ -982,18 +904,14 @@ Item {
                     ColorAnimation {
                         duration: 1800
                     }
-
                 }
-
             }
 
             GradientStop {
                 position: 1
                 color: "#00000000"
             }
-
         }
-
     }
 
     LinearGradient {
@@ -1013,18 +931,14 @@ Item {
                     ColorAnimation {
                         duration: 1800
                     }
-
                 }
-
             }
 
             GradientStop {
                 position: 1
                 color: "#00000000"
             }
-
         }
-
     }
 
     LinearGradient {
@@ -1044,18 +958,14 @@ Item {
                     ColorAnimation {
                         duration: 1800
                     }
-
                 }
-
             }
 
             GradientStop {
                 position: 1
                 color: "#00000000"
             }
-
         }
-
     }
 
     OpacityMask {
@@ -1118,5 +1028,4 @@ Item {
         samples: 17
         color: Qt.rgba(0, 0, 0, 0.3)
     }
-
 }

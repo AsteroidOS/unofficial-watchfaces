@@ -188,7 +188,7 @@ Item {
             "hoursTo": ["doce", "una", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once"],
             "phrases": ["en punto", "y cinco", "y diez", "y cuarto", "y veinte", "y veinticinco", "y media", "menos veinticinco", "menos veinte", "menos cuarto", "menos diez", "menos cinco", "en punto"],
             "nextHour": [false, false, false, false, false, false, false, true, true, true, true, true, true],
-            "verbFn": function(h) {
+            "verbFn": function (h) {
                 return h === 1 ? "Es la " : "Son las ";
             },
             "suffix": "."
@@ -205,7 +205,7 @@ Item {
             "hoursTo": ["doze", "uma", "duas", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze"],
             "phrases": ["em ponto", "e cinco", "e dez", "e um quarto", "e vinte", "e vinte e cinco", "e meia", "menos vinte e cinco", "menos vinte", "menos um quarto", "menos dez", "menos cinco", "em ponto"],
             "nextHour": [false, false, false, false, false, false, false, true, true, true, true, true, true],
-            "verbFn": function(h) {
+            "verbFn": function (h) {
                 return h === 1 ? "É " : "São ";
             },
             "suffix": "."
@@ -223,7 +223,7 @@ Item {
             "hoursTo": ["le dodici", "l'una", "le due", "le tre", "le quattro", "le cinque", "le sei", "le sette", "le otto", "le nove", "le dieci", "le undici"],
             "phrases": ["in punto", "e cinque", "e dieci", "e un quarto", "e venti", "e venticinque", "e mezza", "meno venticinque", "meno venti", "meno un quarto", "meno dieci", "meno cinque", "in punto"],
             "nextHour": [false, false, false, false, false, false, false, true, true, true, true, true, true],
-            "verbFn": function(h) {
+            "verbFn": function (h) {
                 return h === 1 ? "È " : "Sono ";
             },
             "suffix": "."
@@ -240,7 +240,7 @@ Item {
             "phrases": ["pile", "cinq", "dix", "et quart", "vingt", "vingt-cinq", "et demie", "moins vingt-cinq", "moins vingt", "moins le quart", "moins dix", "moins cinq", "pile"],
             "nextHour": [false, false, false, false, false, false, false, true, true, true, true, true, true],
             "prefix": "Il est ",
-            "heuresFn": function(h) {
+            "heuresFn": function (h) {
                 return h === 1 ? "heure" : "heures";
             },
             "suffix": "."
@@ -299,7 +299,6 @@ Item {
             pixelSize: root.height * 0.155
             letterSpacing: -0.5
         }
-
     }
 
     Text {
@@ -322,14 +321,13 @@ Item {
             bottom: parent.bottom
             bottomMargin: parent.height * 0.1
         }
-
     }
 
     Connections {
         // Reinstalls a live binding after a locale change so the dispatcher
         // picks up the new Qt.locale() on subsequent wallClock ticks.
         function onChangesObserverChanged() {
-            prose.text = Qt.binding(function() {
+            prose.text = Qt.binding(function () {
                 return generateTime(wallClock.time);
             });
         }
@@ -344,5 +342,4 @@ Item {
         samples: 9
         color: "#80000000"
     }
-
 }

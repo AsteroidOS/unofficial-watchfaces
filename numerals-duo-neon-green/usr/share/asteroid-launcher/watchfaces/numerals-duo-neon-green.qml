@@ -116,7 +116,5 @@ Item {
             source: whiteColor
             maskSource: bottomRight
         }
-
     }
-
 }

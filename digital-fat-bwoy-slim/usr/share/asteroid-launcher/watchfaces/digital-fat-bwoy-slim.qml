@@ -50,7 +50,6 @@ Item {
             samples: 6
             color: "#bb000000"
         }
-
     }
 
     Text {
@@ -87,7 +86,6 @@ Item {
             samples: 6
             color: "#bb000000"
         }
-
     }
 
     Image {
@@ -105,7 +103,6 @@ Item {
             bottom: parent.verticalCenter
             bottomMargin: -root.maxSize * 0.084
         }
-
     }
 
     Image {
@@ -122,7 +119,6 @@ Item {
             leftMargin: hourLeadingOne ? hourEndingOne ? -root.maxSize * 0.14 : -root.maxSize * 0.092 : hourEndingOne ? -root.maxSize * 0.094 : -root.maxSize * 0.064
             bottom: topLeft.bottom
         }
-
     }
 
     Image {
@@ -140,7 +136,6 @@ Item {
             top: parent.verticalCenter
             topMargin: root.maxSize * 0.032
         }
-
     }
 
     Image {
@@ -157,7 +152,6 @@ Item {
             leftMargin: minuteLeadingOne ? -root.maxSize * 0.065 : minuteEndingOne ? -root.maxSize * 0.062 : -root.maxSize * 0.04
             bottom: bottomLeft.bottom
         }
-
     }
 
     OpacityMask {
@@ -175,7 +169,6 @@ Item {
             samples: 12
             color: "#bb000000"
         }
-
     }
 
     OpacityMask {
@@ -193,7 +186,6 @@ Item {
             samples: 12
             color: "#bb000000"
         }
-
     }
 
     OpacityMask {
@@ -211,7 +203,6 @@ Item {
             samples: 12
             color: "#bb000000"
         }
-
     }
 
     OpacityMask {
@@ -229,7 +220,6 @@ Item {
             samples: 12
             color: "#bb000000"
         }
-
     }
 
     LinearGradient {
@@ -250,9 +240,7 @@ Item {
                 position: 0.6
                 color: "#51D6FF"
             }
-
         }
-
     }
 
     LinearGradient {
@@ -273,9 +261,7 @@ Item {
                 position: 0.6
                 color: "#F9B9F2"
             }
-
         }
-
     }
 
     Text {
@@ -311,7 +297,6 @@ Item {
             samples: 6
             color: "#bb000000"
         }
-
     }
 
     Text {
@@ -343,7 +328,5 @@ Item {
             samples: 6
             color: "#bb000000"
         }
-
     }
-
 }

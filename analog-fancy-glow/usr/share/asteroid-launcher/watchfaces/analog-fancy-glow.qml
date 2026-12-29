@@ -170,9 +170,7 @@ Item {
                     sweepAngle: chargeArc.angle
                     moveToStart: false
                 }
-
             }
-
         }
 
         Text {
@@ -193,9 +191,7 @@ Item {
                 family: "Noto Sans"
                 styleName: "Condensed"
             }
-
         }
-
     }
 
     Item {
@@ -225,7 +221,6 @@ Item {
                 color: "#ffffff"
                 opacity: index === 0 ? 0.9 : 0.4
             }
-
         }
 
         Text {
@@ -245,7 +240,6 @@ Item {
                 family: "Raleway"
                 styleName: "Light"
             }
-
         }
 
         Text {
@@ -266,7 +260,6 @@ Item {
                 styleName: "Bold"
                 letterSpacing: root.maxSize * root.dateLetterSpacing
             }
-
         }
 
         Item {
@@ -307,7 +300,6 @@ Item {
                     centerIn: parent
                     verticalCenterOffset: -parent.height * root.dialIconOffset
                 }
-
             }
 
             Text {
@@ -327,9 +319,7 @@ Item {
                     family: "Raleway"
                     styleName: "Regular"
                 }
-
             }
-
         }
 
         Item {
@@ -368,7 +358,6 @@ Item {
                     centerIn: parent
                     verticalCenterOffset: -parent.height * root.dialIconOffset
                 }
-
             }
 
             ColorOverlay {
@@ -395,14 +384,12 @@ Item {
                     family: "Raleway"
                     styleName: "Regular"
                 }
-
             }
 
             MouseArea {
                 anchors.fill: parent
                 onClicked: hrmSensorActive = !hrmSensorActive
             }
-
         }
 
         Item {
@@ -441,7 +428,6 @@ Item {
                     centerIn: parent
                     verticalCenterOffset: -parent.height * root.dialIconOffset
                 }
-
             }
 
             Text {
@@ -461,11 +447,8 @@ Item {
                     family: "Noto Sans"
                     styleName: "Condensed"
                 }
-
             }
-
         }
-
     }
 
     Item {
@@ -490,7 +473,6 @@ Item {
                 origin.y: hourSVG.height / 2
                 angle: (wallClock.time.getHours() * 30) + (wallClock.time.getMinutes() * 0.5)
             }
-
         }
 
         Image {
@@ -508,7 +490,6 @@ Item {
                 origin.y: minuteSVG.height / 2
                 angle: wallClock.time.getMinutes() * 6
             }
-
         }
 
         Rectangle {
@@ -522,7 +503,6 @@ Item {
             border.width: root.maxSize * root.centerCapHairline
             border.color: hairlineColor
         }
-
     }
 
     Connections {
@@ -532,5 +512,4 @@ Item {
 
         target: compositor
     }
-
 }

@@ -17,5 +17,4 @@ Item {
         anchors.fill: parent
         onClicked: labeledSwitch.checked = !labeledSwitch.checked
     }
-
 }

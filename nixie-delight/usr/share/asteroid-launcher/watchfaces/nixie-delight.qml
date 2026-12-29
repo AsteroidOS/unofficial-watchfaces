@@ -48,7 +48,6 @@ Item {
                         centerIn: parent
                         verticalCenterOffset: parent.height * 0.15
                     }
-
                 }
 
                 Text {
@@ -65,7 +64,6 @@ Item {
                         family: "Montserrat"
                         weight: Font.Light
                     }
-
                 }
 
                 Glow {
@@ -75,9 +73,7 @@ Item {
                     color: "darkorange"
                     source: digit
                 }
-
             }
-
         }
 
         Text {
@@ -94,7 +90,6 @@ Item {
                 centerIn: parent
                 verticalCenterOffset: parent.width * 0.3
             }
-
         }
 
         Repeater {
@@ -137,13 +132,8 @@ Item {
                         samples: 9
                         color: "darkorange"
                     }
-
                 }
-
             }
-
         }
-
     }
-
 }

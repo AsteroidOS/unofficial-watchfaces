@@ -28,7 +28,8 @@ Item {
 
     function pad(num, size) {
         num = num.toString();
-        while (num.length < size)num = "0" + num
+        while (num.length < size)
+            num = "0" + num;
         return num;
     }
 
@@ -56,7 +57,6 @@ Item {
                 bottom: parent.verticalCenter
                 bottomMargin: largeNumeralOffset
             }
-
         }
 
         Image {
@@ -71,7 +71,6 @@ Item {
                 bottom: parent.verticalCenter
                 bottomMargin: largeNumeralOffset
             }
-
         }
 
         Image {
@@ -85,7 +84,6 @@ Item {
                 bottom: parent.verticalCenter
                 bottomMargin: largeNumeralOffset
             }
-
         }
 
         Image {
@@ -100,7 +98,6 @@ Item {
                 bottom: parent.verticalCenter
                 bottomMargin: largeNumeralOffset
             }
-
         }
 
         Image {
@@ -115,9 +112,7 @@ Item {
                 bottom: parent.verticalCenter
                 bottomMargin: largeNumeralOffset
             }
-
         }
-
     }
 
     Item {
@@ -137,7 +132,6 @@ Item {
                 top: parent.verticalCenter
                 topMargin: smallNumeralOffset
             }
-
         }
 
         Image {
@@ -152,7 +146,6 @@ Item {
                 top: parent.verticalCenter
                 topMargin: smallNumeralOffset
             }
-
         }
 
         Image {
@@ -167,7 +160,6 @@ Item {
                 top: parent.verticalCenter
                 topMargin: smallNumeralOffset
             }
-
         }
 
         Image {
@@ -182,7 +174,6 @@ Item {
                 top: parent.verticalCenter
                 topMargin: smallNumeralOffset
             }
-
         }
 
         Image {
@@ -197,9 +188,7 @@ Item {
                 top: parent.verticalCenter
                 topMargin: smallNumeralOffset
             }
-
         }
-
     }
 
     Item {
@@ -221,7 +210,6 @@ Item {
                 top: parent.verticalCenter
                 topMargin: maxSize * 0.3
             }
-
         }
 
         Image {
@@ -235,7 +223,6 @@ Item {
                 top: parent.verticalCenter
                 topMargin: maxSize * 0.3
             }
-
         }
 
         Image {
@@ -250,9 +237,7 @@ Item {
                 top: parent.verticalCenter
                 topMargin: maxSize * 0.3
             }
-
         }
-
     }
 
     Item {
@@ -298,13 +283,9 @@ Item {
                         sweepAngle: segmentedArc.clockwise ? (segmentedArc.endFromStart / segmentedArc.segmentAmount) - segmentedArc.gap : -(segmentedArc.endFromStart / segmentedArc.segmentAmount) + segmentedArc.gap
                         moveToStart: true
                     }
-
                 }
-
             }
-
         }
-
     }
 
     layer.effect: DropShadow {
@@ -315,5 +296,4 @@ Item {
         samples: 9
         color: Qt.rgba(0, 0, 0, 0.75)
     }
-
 }

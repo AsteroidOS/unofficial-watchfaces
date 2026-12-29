@@ -69,9 +69,7 @@ Item {
                 smooth: true
                 source: "../watchfaces-img/norulab-papier-" + (face.ambient ? "veille-" : "encre-") + (modelData === ":" ? "colon" : modelData) + ".png"
             }
-
         }
-
     }
 
     Rectangle {
@@ -90,5 +88,4 @@ Item {
         font.pixelSize: face.side * 0.048
         color: "#292824"
     }
-
 }

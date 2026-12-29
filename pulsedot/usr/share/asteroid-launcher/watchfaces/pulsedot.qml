@@ -49,7 +49,6 @@ Item {
             to: root.maxSize * 0.5
             duration: 300
         }
-
     }
 
     Rectangle {
@@ -72,7 +71,6 @@ Item {
                 target: circleTransBack
                 color: Qt.rgba(0, 0, 0, 0.3)
             }
-
         }
 
         transitions: Transition {
@@ -83,9 +81,7 @@ Item {
             ColorAnimation {
                 duration: 300
             }
-
         }
-
     }
 
     Canvas {
@@ -129,7 +125,6 @@ Item {
                 easing.type: Easing.OutExpo
                 duration: 1000
             }
-
         }
 
         Behavior on height {
@@ -137,7 +132,6 @@ Item {
                 easing.type: Easing.OutExpo
                 duration: 1000
             }
-
         }
 
         states: State {
@@ -147,7 +141,6 @@ Item {
                 target: circlePulse
                 color: Qt.rgba(0, 0, 0, 1)
             }
-
         }
 
         transitions: Transition {
@@ -158,9 +151,7 @@ Item {
             ColorAnimation {
                 duration: 300
             }
-
         }
-
     }
 
     Rectangle {
@@ -202,7 +193,6 @@ Item {
                 target: circleDoubleClickCover
                 color: "black"
             }
-
         }
 
         transitions: Transition {
@@ -213,9 +203,7 @@ Item {
             ColorAnimation {
                 duration: 300
             }
-
         }
-
     }
 
     Rectangle {
@@ -239,7 +227,6 @@ Item {
                 easing.type: Easing.OutExpo
                 duration: 300
             }
-
         }
 
         Behavior on y {
@@ -247,7 +234,6 @@ Item {
                 easing.type: Easing.OutExpo
                 duration: 300
             }
-
         }
 
         states: State {
@@ -257,7 +243,6 @@ Item {
                 target: minuteCircle
                 color: "black"
             }
-
         }
 
         transitions: Transition {
@@ -268,9 +253,7 @@ Item {
             ColorAnimation {
                 duration: 300
             }
-
         }
-
     }
 
     Text {
@@ -298,8 +281,7 @@ Item {
                     duration: 100
                 }
 
-                PropertyAction {
-                }
+                PropertyAction {}
 
                 NumberAnimation {
                     target: minuteDisplay
@@ -307,9 +289,7 @@ Item {
                     to: 1
                     duration: 100
                 }
-
             }
-
         }
 
         Behavior on x {
@@ -317,7 +297,6 @@ Item {
                 easing.type: Easing.OutExpo
                 duration: 300
             }
-
         }
 
         Behavior on y {
@@ -325,7 +304,6 @@ Item {
                 easing.type: Easing.OutExpo
                 duration: 300
             }
-
         }
 
         states: State {
@@ -335,7 +313,6 @@ Item {
                 target: minuteDisplay
                 color: "white"
             }
-
         }
 
         transitions: Transition {
@@ -346,9 +323,7 @@ Item {
             ColorAnimation {
                 duration: 300
             }
-
         }
-
     }
 
     Text {
@@ -380,8 +355,7 @@ Item {
                     duration: 100
                 }
 
-                PropertyAction {
-                }
+                PropertyAction {}
 
                 NumberAnimation {
                     target: hourDisplay
@@ -389,9 +363,7 @@ Item {
                     to: 1
                     duration: 100
                 }
-
             }
-
         }
 
         states: State {
@@ -401,7 +373,6 @@ Item {
                 target: hourDisplay
                 color: "white"
             }
-
         }
 
         transitions: Transition {
@@ -412,9 +383,7 @@ Item {
             ColorAnimation {
                 duration: 300
             }
-
         }
-
     }
 
     Connections {
@@ -454,5 +423,4 @@ Item {
 
         target: wallClock
     }
-
 }

@@ -53,9 +53,7 @@ Item {
                     samples: 9
                     color: hourSVG.toggle24h ? Qt.rgba(0.01, 0.91, 0.14, 0.3) : Qt.rgba(0, 1, 1, 0.3)
                 }
-
             }
-
         }
 
         Repeater {
@@ -82,9 +80,7 @@ Item {
                     origin.y: height / 2
                     angle: index * 6
                 }
-
             }
-
         }
 
         Repeater {
@@ -112,9 +108,7 @@ Item {
                     origin.y: height / 2
                     angle: index * 30
                 }
-
             }
-
         }
 
         Image {
@@ -146,9 +140,7 @@ Item {
                     centerIn: parent
                     verticalCenterOffset: -parent.height * 0.005
                 }
-
             }
-
         }
 
         Text {
@@ -169,7 +161,6 @@ Item {
                 verticalCenterOffset: parent.width * 0.0075
                 horizontalCenterOffset: parent.width / 2.76
             }
-
         }
 
         Image {
@@ -200,9 +191,7 @@ Item {
                         direction: RotationAnimation.Clockwise
                         easing.type: Easing.InOutQuad
                     }
-
                 }
-
             }
 
             layer.effect: DropShadow {
@@ -213,7 +202,6 @@ Item {
                 samples: 9
                 color: Qt.rgba(0, 0, 0, 0.4)
             }
-
         }
 
         Image {
@@ -240,7 +228,6 @@ Item {
                 samples: 9
                 color: Qt.rgba(0, 0, 0, 0.4)
             }
-
         }
 
         Image {
@@ -259,9 +246,6 @@ Item {
                 origin.y: secondSVG.height / 2
                 angle: (wallClock.time.getSeconds() * 6)
             }
-
         }
-
     }
-
 }

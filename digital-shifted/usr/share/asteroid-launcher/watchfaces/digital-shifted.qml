@@ -58,7 +58,6 @@ Item {
             samples: 9
             color: "#eeffff00"
         }
-
     }
 
     Item {
@@ -79,7 +78,6 @@ Item {
                 right: topCenter.left
                 rightMargin: leftrightMargin
             }
-
         }
 
         Image {
@@ -93,7 +91,6 @@ Item {
                 bottomMargin: topbottomMargin
                 horizontalCenter: parent.horizontalCenter
             }
-
         }
 
         Image {
@@ -107,7 +104,6 @@ Item {
                 topMargin: topbottomMargin
                 horizontalCenter: parent.horizontalCenter
             }
-
         }
 
         Image {
@@ -122,7 +118,6 @@ Item {
                 left: bottomCenter.right
                 leftMargin: leftrightMargin
             }
-
         }
 
         Text {
@@ -146,7 +141,6 @@ Item {
                 bottom: topCenter.bottom
                 bottomMargin: -parent.height * 0.002
             }
-
         }
 
         Text {
@@ -170,7 +164,6 @@ Item {
                 bottom: dowDisplay.top
                 bottomMargin: -parent.height * 0.016
             }
-
         }
 
         Text {
@@ -194,7 +187,6 @@ Item {
                 top: bottomCenter.top
                 topMargin: -parent.height * 0.006
             }
-
         }
 
         Text {
@@ -219,7 +211,6 @@ Item {
                 top: monthDisplay.bottom
                 topMargin: -parent.height * 0.032
             }
-
         }
 
         layer.effect: DropShadow {
@@ -230,7 +221,5 @@ Item {
             samples: 9
             color: "#bbdd00bb"
         }
-
     }
-
 }

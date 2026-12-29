@@ -58,7 +58,6 @@ Item {
                 pixelSize: watchfaceRoot.height * 0.05
                 letterSpacing: watchfaceRoot.width * 0.018
             }
-
         }
 
         // Time block — HH and MM jostle for kerning space each second
@@ -98,9 +97,7 @@ Item {
                         duration: 600
                         easing.type: Easing.OutCubic
                     }
-
                 }
-
             }
 
             // MM — anchored top to vertical centre, wobbles right
@@ -128,11 +125,8 @@ Item {
                         duration: 600
                         easing.type: Easing.OutCubic
                     }
-
                 }
-
             }
-
         }
 
         // Seconds progress bar
@@ -155,7 +149,6 @@ Item {
                 width: parent.width * root.secFill
                 color: "#ffb347"
             }
-
         }
 
         // Date chip — bottom right
@@ -177,9 +170,7 @@ Item {
                 pixelSize: watchfaceRoot.height * 0.05
                 letterSpacing: 2
             }
-
         }
-
     }
 
     // 16ms timer drives smooth seconds bar and wobble offset
@@ -209,5 +200,4 @@ Item {
 
         target: wallClock
     }
-
 }

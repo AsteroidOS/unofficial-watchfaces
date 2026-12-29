@@ -238,7 +238,6 @@ Item {
                 family: "SlimSans"
                 styleName: "Regular"
             }
-
         }
 
         Text {
@@ -260,7 +259,6 @@ Item {
                 family: "SlimSans"
                 styleName: "Light"
             }
-
         }
 
         Text {
@@ -282,9 +280,7 @@ Item {
                 family: "SlimSans"
                 styleName: "Regular"
             }
-
         }
-
     }
 
     Connections {
@@ -308,5 +304,4 @@ Item {
 
         target: wallClock
     }
-
 }

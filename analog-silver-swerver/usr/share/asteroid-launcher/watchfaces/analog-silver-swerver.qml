@@ -80,9 +80,7 @@ Item {
                         sweepAngle: chargeArc.angle
                         moveToStart: false
                     }
-
                 }
-
             }
 
             Text {
@@ -104,9 +102,7 @@ Item {
                     family: "Noto Sans"
                     styleName: "Condensed Light"
                 }
-
             }
-
         }
 
         Repeater {
@@ -154,13 +150,9 @@ Item {
                             position: 1
                             color: "#E1E6E8"
                         }
-
                     }
-
                 }
-
             }
-
         }
 
         Item {
@@ -241,9 +233,7 @@ Item {
                         origin.y: height / 2
                         angle: index * 52
                     }
-
                 }
-
             }
 
             Text {
@@ -262,9 +252,7 @@ Item {
                     family: "Noto Sans"
                     styleName: "Condensed"
                 }
-
             }
-
         }
 
         Item {
@@ -344,9 +332,7 @@ Item {
                         origin.y: height / 2
                         angle: (index * 30)
                     }
-
                 }
-
             }
 
             Text {
@@ -362,9 +348,7 @@ Item {
                     family: "Noto Sans"
                     styleName: "ExtraCondensed Medium"
                 }
-
             }
-
         }
 
         Item {
@@ -444,11 +428,8 @@ Item {
                         family: "Noto Sans"
                         styleName: "Bold"
                     }
-
                 }
-
             }
-
         }
 
         layer.effect: DropShadow {
@@ -459,7 +440,6 @@ Item {
             samples: 13
             color: Qt.rgba(0, 0, 0, 0.8)
         }
-
     }
 
     Item {
@@ -490,7 +470,6 @@ Item {
                 samples: 11
                 color: Qt.rgba(0, 0, 0, 0.2)
             }
-
         }
 
         Image {
@@ -514,7 +493,6 @@ Item {
                 samples: 13
                 color: Qt.rgba(0, 0, 0, 0.3)
             }
-
         }
 
         Image {
@@ -529,9 +507,6 @@ Item {
                 origin.y: secondSVG.height / 2
                 angle: (wallClock.time.getSeconds() * 6)
             }
-
         }
-
     }
-
 }

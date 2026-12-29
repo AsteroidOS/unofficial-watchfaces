@@ -47,7 +47,6 @@ Item {
                 family: "Item"
                 styleName: "Black"
             }
-
         }
 
         Text {
@@ -63,7 +62,6 @@ Item {
                 family: "Item"
                 styleName: "Black"
             }
-
         }
 
         layer.effect: ShaderEffect {
@@ -71,7 +69,5 @@ Item {
 
             fragmentShader: "../watchfaces-img/humongous.qsb"
         }
-
     }
-
 }

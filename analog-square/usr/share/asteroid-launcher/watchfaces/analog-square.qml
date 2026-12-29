@@ -46,7 +46,6 @@ Item {
                     }
                 ]
             }
-
         }
 
         Repeater {
@@ -64,7 +63,6 @@ Item {
                 verticalCenter: parent.verticalCenter
                 verticalCenterOffset: -parent.height * 0.23
             }
-
         }
 
         WatchText {
@@ -85,7 +83,6 @@ Item {
                 verticalCenter: parent.verticalCenter
                 verticalCenterOffset: parent.height * 0.164
             }
-
         }
 
         WatchText {
@@ -115,9 +112,7 @@ Item {
                     anchors.centerIn: parent
                     verticalAlignment: Text.AlignVCenter
                 }
-
             }
-
         }
 
         WatchHand {
@@ -141,7 +136,6 @@ Item {
             source: imgPath + "second.svg"
             rotationAngle: wallClock.time.getSeconds() * 360 / 60
         }
-
     }
 
     component WatchText: Text {
@@ -168,7 +162,5 @@ Item {
             origin.y: parent.height / 2
             angle: rotationAngle
         }
-
     }
-
 }

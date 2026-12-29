@@ -94,7 +94,6 @@ Item {
                 family: "Titillium"
                 styleName: "Bold"
             }
-
         }
 
         Text {
@@ -119,9 +118,7 @@ Item {
                 family: "Titillium"
                 styleName: "Light"
             }
-
         }
-
     }
 
     Connections {
@@ -132,5 +129,4 @@ Item {
 
         target: wallClock
     }
-
 }

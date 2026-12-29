@@ -77,9 +77,7 @@ Item {
                     samples: 9
                     color: "#ccffcc00"
                 }
-
             }
-
         }
 
         Text {
@@ -101,7 +99,6 @@ Item {
                 family: "Vollkorn"
                 styleName: "Regular"
             }
-
         }
 
         Text {
@@ -123,7 +120,6 @@ Item {
                 family: "Vollkorn"
                 styleName: "Regular"
             }
-
         }
 
         Text {
@@ -143,7 +139,6 @@ Item {
                 family: "Vollkorn"
                 styleName: "Regular"
             }
-
         }
 
         Text {
@@ -164,7 +159,6 @@ Item {
                 family: "Vollkorn"
                 styleName: "Regular"
             }
-
         }
 
         Text {
@@ -185,7 +179,6 @@ Item {
                 family: "Vollkorn"
                 styleName: "Regular"
             }
-
         }
 
         Text {
@@ -206,15 +199,13 @@ Item {
                 family: "Vollkorn"
                 styleName: "Regular"
             }
-
         }
-
     }
 
     Connections {
         function onTimeChanged() {
             if (!visible)
-                return ;
+                return;
 
             var h = wallClock.time.getHours();
             var min = wallClock.time.getMinutes();
@@ -227,5 +218,4 @@ Item {
 
         target: wallClock
     }
-
 }

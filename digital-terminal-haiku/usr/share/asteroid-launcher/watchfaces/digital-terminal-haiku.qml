@@ -60,7 +60,6 @@ Item {
                 samples: 7
                 spread: 0
             }
-
         }
 
         // Prompt line
@@ -73,7 +72,6 @@ Item {
                 family: "VT323"
                 pixelSize: root.maxSize * 0.085
             }
-
         }
 
         // HH:MM large + :SS dim, baseline-aligned
@@ -91,7 +89,6 @@ Item {
                     pixelSize: root.maxSize * 0.26
                     letterSpacing: root.maxSize * 0.006
                 }
-
             }
 
             Text {
@@ -106,9 +103,7 @@ Item {
                     family: "VT323"
                     pixelSize: root.maxSize * 0.17
                 }
-
             }
-
         }
 
         // Date line
@@ -120,7 +115,6 @@ Item {
                 family: "VT323"
                 pixelSize: root.maxSize * 0.085
             }
-
         }
 
         // Cursor block
@@ -136,7 +130,6 @@ Item {
                     family: "VT323"
                     pixelSize: root.maxSize * 0.085
                 }
-
             }
 
             Rectangle {
@@ -145,9 +138,7 @@ Item {
                 color: root.cursorOn ? root.termGreen : "transparent"
                 anchors.verticalCenter: parent.verticalCenter
             }
-
         }
-
     }
 
     Connections {
@@ -163,5 +154,4 @@ Item {
 
         target: wallClock
     }
-
 }

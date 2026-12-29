@@ -14,5 +14,4 @@ Item {
         onStepCountChanged: sensorRoot.readingChanged()
         Component.onCompleted: stepCount = 4200
     }
-
 }

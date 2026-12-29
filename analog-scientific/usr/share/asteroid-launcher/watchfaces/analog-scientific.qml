@@ -22,7 +22,6 @@ Item {
             hour = hour % 12;
             if (hour === 0)
                 hour = 12;
-
         }
         numberStrokes.requestPaint();
         hourCanvas.hour = hour;
@@ -59,9 +58,7 @@ Item {
                     origin.y: height / 2
                     angle: index * 30
                 }
-
             }
-
         }
 
         // ── Static minute tick marks (skip every 5th — hour mark position) ────────
@@ -83,9 +80,7 @@ Item {
                     origin.y: height / 2
                     angle: index * 6
                 }
-
             }
-
         }
 
         // ── Hour numerals — static Canvas, paint once only ────────────────────────
@@ -133,7 +128,6 @@ Item {
                 pixelSize: parent.height * 0.05
                 family: "Reglo"
             }
-
         }
 
         // ── AM/PM — plain Text replaces Canvas ───────────────────────────────────
@@ -155,7 +149,6 @@ Item {
                 family: "Reglo"
                 styleName: "Bold"
             }
-
         }
 
         // ── Date — plain Text replaces Canvas ────────────────────────────────────
@@ -175,7 +168,6 @@ Item {
                 pixelSize: parent.height * 0.075
                 family: "Reglo"
             }
-
         }
 
         // ── Month — plain Text replaces Canvas ───────────────────────────────────
@@ -195,7 +187,6 @@ Item {
                 pixelSize: parent.height * 0.05
                 family: "Reglo"
             }
-
         }
 
         Image {
@@ -314,13 +305,12 @@ Item {
             radius: width / 2
             color: "white"
         }
-
     }
 
     Connections {
         function onTimeChanged() {
             if (!visible)
-                return ;
+                return;
 
             var hour = wallClock.time.getHours();
             var minute = wallClock.time.getMinutes();
@@ -329,7 +319,6 @@ Item {
                 hour = hour % 12;
                 if (hour === 0)
                     hour = 12;
-
             }
             if (minuteCanvas.minute !== minute) {
                 minuteCanvas.minute = minute;
@@ -346,5 +335,4 @@ Item {
 
         target: wallClock
     }
-
 }

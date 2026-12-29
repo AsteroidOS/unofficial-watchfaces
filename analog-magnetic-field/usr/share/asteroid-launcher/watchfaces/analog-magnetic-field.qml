@@ -58,16 +58,20 @@ Item {
                 ctx.reset();
                 var cx = width / 2;
                 var cy = height / 2;
-                var rings = [{
-                    "r": width * 0.21,
-                    "n": 36
-                }, {
-                    "r": width * 0.29,
-                    "n": 44
-                }, {
-                    "r": width * 0.37,
-                    "n": 52
-                }];
+                var rings = [
+                    {
+                        "r": width * 0.21,
+                        "n": 36
+                    },
+                    {
+                        "r": width * 0.29,
+                        "n": 44
+                    },
+                    {
+                        "r": width * 0.37,
+                        "n": 52
+                    }
+                ];
                 ctx.lineCap = "round";
                 for (var k = 0; k < rings.length; k++) {
                     var ring = rings[k];
@@ -121,7 +125,6 @@ Item {
                 color: root.accent
                 visible: !displayAmbient
             }
-
         }
 
         // Centre pin
@@ -151,11 +154,8 @@ Item {
                     family: "Space Mono"
                     pixelSize: root.arcFontSize
                 }
-
             }
-
         }
-
     }
 
     // 16ms timer — smooth minute hand sweep
@@ -195,5 +195,4 @@ Item {
 
         target: wallClock
     }
-
 }

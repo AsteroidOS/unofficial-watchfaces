@@ -66,9 +66,7 @@ Item {
                 family: "Outfit"
                 styleName: "Light"
             }
-
         }
-
     }
 
     Text {
@@ -90,7 +88,6 @@ Item {
             family: "Outfit"
             styleName: "Medium"
         }
-
     }
 
     Text {
@@ -112,7 +109,6 @@ Item {
             family: "Outfit"
             styleName: "Light"
         }
-
     }
 
     Text {
@@ -134,7 +130,6 @@ Item {
             family: "Outfit"
             styleName: "Regular"
         }
-
     }
 
     layer.effect: DropShadow {
@@ -145,5 +140,4 @@ Item {
         samples: 9
         color: "#99000000"
     }
-
 }

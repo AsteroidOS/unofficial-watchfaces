@@ -183,11 +183,8 @@ Item {
                     sweepAngle: chargeArc.angle
                     moveToStart: false
                 }
-
             }
-
         }
-
     }
 
     Item {
@@ -215,7 +212,6 @@ Item {
                 styleName: "Bold"
                 letterSpacing: root.maxSize * root.placardSpacing
             }
-
         }
 
         Text {
@@ -236,7 +232,6 @@ Item {
                 family: "Titillium"
                 styleName: "Thin"
             }
-
         }
 
         Text {
@@ -258,7 +253,6 @@ Item {
                 family: "Titillium"
                 styleName: "Bold"
             }
-
         }
 
         Text {
@@ -280,7 +274,6 @@ Item {
                 family: "Titillium"
                 styleName: "Bold"
             }
-
         }
 
         Item {
@@ -317,7 +310,6 @@ Item {
                     left: parent.left
                     leftMargin: parent.width * root.panelBarInset
                 }
-
             }
 
             Text {
@@ -336,7 +328,6 @@ Item {
                     styleName: "Bold"
                     letterSpacing: root.maxSize * root.panelLabelSpacing
                 }
-
             }
 
             Text {
@@ -354,9 +345,7 @@ Item {
                     family: "Titillium"
                     styleName: "Regular"
                 }
-
             }
-
         }
 
         Item {
@@ -390,7 +379,6 @@ Item {
                     left: parent.left
                     leftMargin: parent.width * root.panelBarInset
                 }
-
             }
 
             Text {
@@ -409,7 +397,6 @@ Item {
                     styleName: "Bold"
                     letterSpacing: root.maxSize * root.panelLabelSpacing
                 }
-
             }
 
             Text {
@@ -427,7 +414,6 @@ Item {
                     family: "Titillium"
                     styleName: "Regular"
                 }
-
             }
 
             MouseArea {
@@ -435,7 +421,6 @@ Item {
                 enabled: !displayAmbient && !nightstandMode.active
                 onClicked: hrmSensorActive = !hrmSensorActive
             }
-
         }
 
         Item {
@@ -470,7 +455,6 @@ Item {
                     left: parent.left
                     leftMargin: parent.width * root.panelBarInset
                 }
-
             }
 
             Text {
@@ -489,7 +473,6 @@ Item {
                     styleName: "Bold"
                     letterSpacing: root.maxSize * root.panelLabelSpacing
                 }
-
             }
 
             Text {
@@ -507,9 +490,7 @@ Item {
                     family: "Titillium"
                     styleName: "Regular"
                 }
-
             }
-
         }
 
         Shape {
@@ -534,9 +515,7 @@ Item {
                     x: cautionStripe.width * root.cautionEndX
                     y: cautionStripe.height * root.cautionY
                 }
-
             }
-
         }
 
         Text {
@@ -557,7 +536,6 @@ Item {
                 styleName: "Bold"
                 letterSpacing: root.maxSize * root.dateSpacing
             }
-
         }
 
         Rectangle {
@@ -583,7 +561,6 @@ Item {
                 color: batteryChargePercentage.percent < 30 ? customRed : batteryChargePercentage.percent < 60 ? customAmber : customGreen
                 opacity: 0.85
             }
-
         }
 
         Text {
@@ -604,9 +581,7 @@ Item {
                 styleName: "Bold"
                 letterSpacing: root.maxSize * root.batteryLabelSpacing
             }
-
         }
-
     }
 
     Connections {
@@ -616,5 +591,4 @@ Item {
 
         target: compositor
     }
-
 }

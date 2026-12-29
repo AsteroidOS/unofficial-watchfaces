@@ -91,9 +91,7 @@ Item {
                     radius: indexStroke / 2
                     color: root.fg
                 }
-
             }
-
         }
 
         // 60 minute dots — skip 5-minute positions covered by hour indices
@@ -115,9 +113,7 @@ Item {
                     radius: root.minuteDotRadius
                     color: root.fgDim
                 }
-
             }
-
         }
 
         // Hollow hour hand — tail capped to minute hand tail so both extend equally behind centre
@@ -139,7 +135,6 @@ Item {
                 border.color: root.fg
                 border.width: root.hourHandStroke
             }
-
         }
 
         // Hollow minute hand
@@ -161,7 +156,6 @@ Item {
                 border.color: root.fg
                 border.width: root.minuteHandStroke
             }
-
         }
 
         // Second hand — line, balance ring, tip dot
@@ -200,7 +194,6 @@ Item {
                 radius: root.secondTipRadius
                 color: root.accent
             }
-
         }
 
         // Centre pin — hollow ring + accent fill dot
@@ -237,9 +230,7 @@ Item {
                 pixelSize: parent.height * 0.075
                 letterSpacing: parent.width * 0.005
             }
-
         }
-
     }
 
     // Smooth hand rotation — wallClock base + ms fraction keeps qmlscene in sync
@@ -270,5 +261,4 @@ Item {
 
         target: wallClock
     }
-
 }

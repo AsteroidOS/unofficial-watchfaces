@@ -307,7 +307,6 @@ Item {
                 family: "SlimSans"
                 styleName: "Bold"
             }
-
         }
 
         Text {
@@ -329,7 +328,6 @@ Item {
                 family: "SlimSans"
                 styleName: "Regular"
             }
-
         }
 
         Text {
@@ -352,7 +350,6 @@ Item {
                 family: "SlimSans"
                 styleName: "Light"
             }
-
         }
 
         Text {
@@ -375,9 +372,7 @@ Item {
                 family: "SlimSans"
                 styleName: "Regular"
             }
-
         }
-
     }
 
     MceBatteryLevel {
@@ -415,5 +410,4 @@ Item {
 
         target: wallClock
     }
-
 }

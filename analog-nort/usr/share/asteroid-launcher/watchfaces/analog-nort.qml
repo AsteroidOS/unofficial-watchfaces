@@ -53,7 +53,6 @@ Item {
                 shadowVerticalOffset: 0
                 shadowBlur: 0.7
             }
-
         }
 
         Image {
@@ -79,7 +78,6 @@ Item {
                 shadowVerticalOffset: 0
                 shadowBlur: 0.7
             }
-
         }
 
         Image {
@@ -97,9 +95,7 @@ Item {
                 origin.x: secondSVG.width / 2
                 origin.y: secondSVG.height / 2
             }
-
         }
-
     }
 
     Timer {
@@ -115,7 +111,7 @@ Item {
     Connections {
         function onTimeChanged() {
             if (!visible)
-                return ;
+                return;
 
             var h = wallClock.time.getHours();
             var min = wallClock.time.getMinutes();
@@ -125,5 +121,4 @@ Item {
 
         target: wallClock
     }
-
 }

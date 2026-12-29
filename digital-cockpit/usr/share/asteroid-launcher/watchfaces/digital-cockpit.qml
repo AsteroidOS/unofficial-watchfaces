@@ -188,9 +188,7 @@ Item {
                     sweepAngle: chargeArc.angle
                     moveToStart: false
                 }
-
             }
-
         }
 
         Text {
@@ -211,9 +209,7 @@ Item {
                 family: "Noto Sans"
                 styleName: "Condensed"
             }
-
         }
-
     }
 
     Item {
@@ -247,9 +243,7 @@ Item {
                     origin.y: hourStrokes.height / 2
                     angle: index * 30
                 }
-
             }
-
         }
 
         Item {
@@ -285,7 +279,6 @@ Item {
                     color: "#ffffff"
                     opacity: scaleOpacity
                 }
-
             }
 
             Shape {
@@ -317,9 +310,7 @@ Item {
                         x: root.maxSize * root.powerPointerBaseX
                         y: powerPointer.pointerY
                     }
-
                 }
-
             }
 
             Text {
@@ -339,9 +330,7 @@ Item {
                     styleName: "Bold"
                     letterSpacing: root.maxSize * root.gaugeLabelSpacing
                 }
-
             }
-
         }
 
         Item {
@@ -378,7 +367,6 @@ Item {
                     color: "#ffffff"
                     opacity: scaleOpacity
                 }
-
             }
 
             Shape {
@@ -410,9 +398,7 @@ Item {
                         x: root.maxSize * root.stepsPointerBaseX
                         y: stepsPointer.pointerY
                     }
-
                 }
-
             }
 
             Text {
@@ -432,9 +418,7 @@ Item {
                     styleName: "Bold"
                     letterSpacing: root.maxSize * root.gaugeLabelSpacing
                 }
-
             }
-
         }
 
         Item {
@@ -464,7 +448,6 @@ Item {
                     centerIn: parent
                     horizontalCenterOffset: -root.maxSize * root.weatherIconInset
                 }
-
             }
 
             Text {
@@ -482,9 +465,7 @@ Item {
                     family: "Titillium"
                     styleName: "Regular"
                 }
-
             }
-
         }
 
         Text {
@@ -504,7 +485,6 @@ Item {
                 family: "Titillium"
                 styleName: "Thin"
             }
-
         }
 
         Text {
@@ -525,7 +505,6 @@ Item {
                 styleName: "Bold"
                 letterSpacing: root.maxSize * root.dateSpacing
             }
-
         }
 
         Item {
@@ -553,7 +532,6 @@ Item {
                     centerIn: parent
                     horizontalCenterOffset: -root.maxSize * root.hrmIconInset
                 }
-
             }
 
             ColorOverlay {
@@ -580,7 +558,6 @@ Item {
                     family: "Titillium"
                     styleName: "Regular"
                 }
-
             }
 
             MouseArea {
@@ -588,9 +565,7 @@ Item {
                 enabled: !displayAmbient && !nightstandMode.active
                 onClicked: hrmSensorActive = !hrmSensorActive
             }
-
         }
-
     }
 
     Connections {
@@ -600,5 +575,4 @@ Item {
 
         target: compositor
     }
-
 }

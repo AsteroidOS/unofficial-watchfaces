@@ -212,13 +212,12 @@ Item {
                 ctx.closePath();
             }
         }
-
     }
 
     Connections {
         function onTimeChanged() {
             if (!visible)
-                return ;
+                return;
 
             var hour = wallClock.time.getHours();
             var minute = wallClock.time.getMinutes();
@@ -238,5 +237,4 @@ Item {
 
         target: wallClock
     }
-
 }

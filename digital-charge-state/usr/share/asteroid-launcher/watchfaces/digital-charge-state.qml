@@ -37,7 +37,6 @@ Item {
                 centerIn: parent
                 verticalCenterOffset: -parent.height * 0.272
             }
-
         }
 
         Text {
@@ -56,7 +55,6 @@ Item {
                 weight: Font.Thin
                 pixelSize: parent.height * 0.06
             }
-
         }
 
         Text {
@@ -75,7 +73,6 @@ Item {
                 weight: Font.Thin
                 pixelSize: parent.height * 0.3
             }
-
         }
 
         Text {
@@ -95,7 +92,6 @@ Item {
                 weight: Font.Bold
                 pixelSize: parent.height * 0.05
             }
-
         }
 
         Shape {
@@ -129,9 +125,7 @@ Item {
                     sweepAngle: chargeArc.angle
                     moveToStart: false
                 }
-
             }
-
         }
 
         MceBatteryLevel {
@@ -141,13 +135,12 @@ Item {
         MceBatteryState {
             id: batteryChargeState
         }
-
     }
 
     Connections {
         function onTimeChanged() {
             if (!visible)
-                return ;
+                return;
 
             datetext.text = wallClock.time.toLocaleString(Qt.locale(), "ddd dd");
             time.text = wallClock.time.toLocaleString(Qt.locale(), use12H.value ? "hhmm ap" : "HHmm").slice(0, 4);
@@ -156,5 +149,4 @@ Item {
 
         target: wallClock
     }
-
 }

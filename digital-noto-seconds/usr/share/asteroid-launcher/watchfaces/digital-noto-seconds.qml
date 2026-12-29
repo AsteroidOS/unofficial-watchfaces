@@ -58,7 +58,6 @@ Item {
             horizontalCenterOffset: root.width * 0.01
             verticalCenterOffset: root.width * -0.03
         }
-
     }
 
     Text {
@@ -80,7 +79,6 @@ Item {
             right: colon.left
             bottom: colon.bottom
         }
-
     }
 
     Text {
@@ -101,7 +99,6 @@ Item {
             left: colon.right
             bottom: colon.bottom
         }
-
     }
 
     Text {
@@ -123,7 +120,6 @@ Item {
             top: colon.bottom
             topMargin: root.maxSize * -0.04
         }
-
     }
 
     layer.effect: DropShadow {
@@ -134,5 +130,4 @@ Item {
         samples: 9
         color: "#99000000"
     }
-
 }

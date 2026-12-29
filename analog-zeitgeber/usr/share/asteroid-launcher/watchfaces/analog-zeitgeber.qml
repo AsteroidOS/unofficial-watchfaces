@@ -66,9 +66,7 @@ Item {
                 NumberAnimation {
                     duration: 50
                 }
-
             }
-
         }
 
         // Tick ring — comet sweeps via 16 ms timer
@@ -104,7 +102,7 @@ Item {
                         ctx.stroke();
                     }
                     ctx.globalAlpha = 1;
-                    return ;
+                    return;
                 }
                 // Active: comet centred on fractional minute position
                 var fracMin = d.getMinutes() + d.getSeconds() / 60 + d.getMilliseconds() / 60000;
@@ -158,7 +156,6 @@ Item {
                 pixelSize: parent.height * 0.056
                 letterSpacing: 4
             }
-
         }
 
         // Giant hour digit — width + AlignHCenter avoids anchor drift from negative letterSpacing
@@ -175,7 +172,6 @@ Item {
                 pixelSize: parent.height * 0.38
                 letterSpacing: -parent.width * 0.04
             }
-
         }
 
         // Minute readout
@@ -193,7 +189,6 @@ Item {
                 pixelSize: parent.height * 0.07
                 letterSpacing: 3
             }
-
         }
 
         // French Revolutionary decimal time
@@ -210,9 +205,7 @@ Item {
                 pixelSize: parent.height * 0.05
                 letterSpacing: 4
             }
-
         }
-
     }
 
     // 32 ms timer — comet sweep + seconds pulse
@@ -256,5 +249,4 @@ Item {
 
         target: wallClock
     }
-
 }

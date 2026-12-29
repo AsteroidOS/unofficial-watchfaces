@@ -158,7 +158,6 @@ Item {
                 origin.y: timeDisplay.height / 2
                 angle: -12
             }
-
         }
 
         Text {
@@ -185,7 +184,6 @@ Item {
                 origin.y: timeDisplay.height / 2
                 angle: -8
             }
-
         }
 
         Text {
@@ -224,8 +222,7 @@ Item {
                         duration: 150
                     }
 
-                    PropertyAction {
-                    }
+                    PropertyAction {}
 
                     NumberAnimation {
                         target: timeDisplay
@@ -233,19 +230,15 @@ Item {
                         to: 1
                         duration: 150
                     }
-
                 }
-
             }
-
         }
-
     }
 
     Connections {
         function onTimeChanged() {
             if (!visible)
-                return ;
+                return;
 
             var hour = wallClock.time.getHours();
             var minute = wallClock.time.getMinutes();
@@ -263,5 +256,4 @@ Item {
 
         target: wallClock
     }
-
 }

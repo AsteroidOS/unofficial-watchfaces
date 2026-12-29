@@ -183,9 +183,7 @@ Item {
                     sweepAngle: chargeArc.angle
                     moveToStart: false
                 }
-
             }
-
         }
 
         Text {
@@ -206,9 +204,7 @@ Item {
                 family: "Noto Sans"
                 styleName: "Condensed"
             }
-
         }
-
     }
 
     Item {
@@ -275,9 +271,7 @@ Item {
                     sweepAngle: 52
                     moveToStart: true
                 }
-
             }
-
         }
 
         Shape {
@@ -335,9 +329,7 @@ Item {
                     sweepAngle: 52
                     moveToStart: true
                 }
-
             }
-
         }
 
         // Steps core ring background
@@ -380,9 +372,7 @@ Item {
                     sweepAngle: stepsArc.angle
                     moveToStart: true
                 }
-
             }
-
         }
 
         Text {
@@ -402,7 +392,6 @@ Item {
                 pixelSize: root.maxSize * root.dayNumberSize
                 family: "League Spartan"
             }
-
         }
 
         Text {
@@ -424,7 +413,6 @@ Item {
                 styleName: "Bold"
                 letterSpacing: root.maxSize * root.stepsLabelSpacing
             }
-
         }
 
         Text {
@@ -443,7 +431,6 @@ Item {
                 pixelSize: root.maxSize * root.numeralSize
                 family: "League Spartan"
             }
-
         }
 
         Item {
@@ -473,7 +460,6 @@ Item {
                     centerIn: parent
                     verticalCenterOffset: -root.maxSize * root.complicationIconOffset
                 }
-
             }
 
             Text {
@@ -491,9 +477,7 @@ Item {
                     pixelSize: root.maxSize * root.complicationValueSize
                     family: "League Spartan"
                 }
-
             }
-
         }
 
         Item {
@@ -521,7 +505,6 @@ Item {
                     centerIn: parent
                     verticalCenterOffset: -root.maxSize * root.complicationIconOffset
                 }
-
             }
 
             ColorOverlay {
@@ -546,14 +529,12 @@ Item {
                     pixelSize: root.maxSize * root.complicationValueSize
                     family: "League Spartan"
                 }
-
             }
 
             MouseArea {
                 anchors.fill: parent
                 onClicked: hrmSensorActive = !hrmSensorActive
             }
-
         }
 
         Text {
@@ -574,7 +555,6 @@ Item {
                 styleName: "Bold"
                 letterSpacing: root.maxSize * root.dayNameSpacing
             }
-
         }
 
         Text {
@@ -593,9 +573,7 @@ Item {
                 pixelSize: root.maxSize * root.dayNumberSize
                 family: "League Spartan"
             }
-
         }
-
     }
 
     Item {
@@ -620,7 +598,6 @@ Item {
                 origin.y: hourSVG.height / 2
                 angle: (wallClock.time.getHours() * 30) + (wallClock.time.getMinutes() * 0.5)
             }
-
         }
 
         Image {
@@ -638,7 +615,6 @@ Item {
                 origin.y: minuteSVG.height / 2
                 angle: (wallClock.time.getMinutes() * 6) + (wallClock.time.getSeconds() * 6 / 60)
             }
-
         }
 
         Image {
@@ -657,7 +633,6 @@ Item {
                 origin.y: secondSVG.height / 2
                 angle: wallClock.time.getSeconds() * 6
             }
-
         }
 
         Rectangle {
@@ -671,7 +646,6 @@ Item {
             border.width: root.maxSize * root.centerCapHairline
             border.color: customBlue
         }
-
     }
 
     Connections {
@@ -681,5 +655,4 @@ Item {
 
         target: compositor
     }
-
 }

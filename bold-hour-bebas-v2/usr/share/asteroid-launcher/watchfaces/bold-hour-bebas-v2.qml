@@ -84,7 +84,6 @@ Item {
             family: "Bebas Neue"
             styleName: "Bold"
         }
-
     }
 
     // Minute circle — plain Rectangle replaces Canvas full-circle arc
@@ -113,13 +112,12 @@ Item {
             family: "BebasKai"
             styleName: "Condensed"
         }
-
     }
 
     Connections {
         function onTimeChanged() {
             if (!visible)
-                return ;
+                return;
 
             var minute = wallClock.time.getMinutes();
             if (minuteArc.minute !== minute) {
@@ -131,5 +129,4 @@ Item {
 
         target: wallClock
     }
-
 }

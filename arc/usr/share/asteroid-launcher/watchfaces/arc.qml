@@ -56,16 +56,12 @@ Item {
                     bottomMargin: parent.height * 0.1
                     horizontalCenter: parent.horizontalCenter
                 }
-
             }
 
             MouseArea {
                 anchors.fill: parent
                 onClicked: arcDesign.value = (arcDesign.value + 1) % root.designs.length
             }
-
         }
-
     }
-
 }

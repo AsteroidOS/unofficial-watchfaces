@@ -147,7 +147,6 @@ Item {
             family: "Titillium"
             styleName: "Bold"
         }
-
     }
 
     Text {
@@ -166,7 +165,6 @@ Item {
             family: "Titillium"
             styleName: "Regular"
         }
-
     }
 
     Text {
@@ -185,7 +183,6 @@ Item {
             family: "Titillium"
             styleName: "Thin"
         }
-
     }
 
     Connections {
@@ -207,5 +204,4 @@ Item {
 
         target: wallClock
     }
-
 }

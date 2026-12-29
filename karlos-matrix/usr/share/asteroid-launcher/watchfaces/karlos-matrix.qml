@@ -49,7 +49,6 @@ Item {
                 right: hourDisplay.left
                 rightMargin: parent.width * 0.0354
             }
-
         }
 
         Text {
@@ -71,7 +70,6 @@ Item {
                 horizontalCenter: parent.horizontalCenter
                 horizontalCenterOffset: parent.width * 0.0062
             }
-
         }
 
         Text {
@@ -116,7 +114,6 @@ Item {
                 right: hourDisplay.left
                 rightMargin: parent.width * 0.035
             }
-
         }
 
         Text {
@@ -138,7 +135,6 @@ Item {
                 left: hourDisplay.right
                 leftMargin: parent.width * 0.025
             }
-
         }
 
         Rectangle {
@@ -153,7 +149,6 @@ Item {
                 //topMargin: -parent.height*0.03
                 horizontalCenter: parent.horizontalCenter
             }
-
         }
 
         Text {
@@ -173,13 +168,10 @@ Item {
                 topMargin: -parent.height * 0.0055
                 horizontalCenter: parent.horizontalCenter
             }
-
         }
 
         MceBatteryLevel {
             id: batteryChargePercentage
         }
-
     }
-
 }

@@ -3,12 +3,11 @@ import QtQuick
 Item {
     property int todayTotal: 4200
 
-    signal dataChanged()
+    signal dataChanged
 
     function getTodayTotal() {
     }
 
     function triggerDaemonRecording() {
     }
-
 }

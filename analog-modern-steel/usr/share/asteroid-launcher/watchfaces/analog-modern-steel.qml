@@ -52,7 +52,6 @@ Item {
                 centerIn: parent
                 verticalCenterOffset: -parent.width / 4.5
             }
-
         }
 
         Text {
@@ -69,7 +68,6 @@ Item {
                 centerIn: parent
                 horizontalCenterOffset: -parent.width / 4.5
             }
-
         }
 
         Repeater {
@@ -94,9 +92,7 @@ Item {
                     origin.y: height / 2
                     angle: index * 3
                 }
-
             }
-
         }
 
         Repeater {
@@ -117,7 +113,6 @@ Item {
                 text: index === 0 ? "12" : index
                 opacity: ([0, 2, 4, 8, 10].includes(index) || (index === 6 && displayAmbient)) ? 1 : 0
             }
-
         }
 
         Rectangle {
@@ -134,7 +129,6 @@ Item {
                 centerIn: parent
                 horizontalCenterOffset: parent.width / 4
             }
-
         }
 
         Text {
@@ -151,7 +145,6 @@ Item {
                 centerIn: dayBackground
                 verticalCenterOffset: -dayBackground.width * 0.05
             }
-
         }
 
         Rectangle {
@@ -181,7 +174,6 @@ Item {
                     top: parent.top
                     horizontalCenter: parent.horizontalCenter
                 }
-
             }
 
             Text {
@@ -196,7 +188,6 @@ Item {
                     bottom: parent.bottom
                     horizontalCenter: parent.horizontalCenter
                 }
-
             }
 
             Image {
@@ -215,9 +206,7 @@ Item {
                     origin.x: monthBackground.width / 2
                     origin.y: monthBackground.height / 2
                 }
-
             }
-
         }
 
         Repeater {
@@ -244,9 +233,7 @@ Item {
                     origin.y: height / 2
                     angle: index * 5 * 6
                 }
-
             }
-
         }
 
         Image {
@@ -265,7 +252,6 @@ Item {
                 origin.x: hourSVG.width / 2
                 origin.y: hourSVG.height / 2
             }
-
         }
 
         Image {
@@ -284,7 +270,6 @@ Item {
                 origin.x: minuteSVG.width / 2
                 origin.y: minuteSVG.height / 2
             }
-
         }
 
         Image {
@@ -303,15 +288,13 @@ Item {
                 origin.x: secondSVG.width / 2
                 origin.y: secondSVG.height / 2
             }
-
         }
-
     }
 
     Connections {
         function onTimeChanged() {
             if (!visible)
-                return ;
+                return;
 
             var h = wallClock.time.getHours();
             var min = wallClock.time.getMinutes();
@@ -324,5 +307,4 @@ Item {
 
         target: wallClock
     }
-
 }

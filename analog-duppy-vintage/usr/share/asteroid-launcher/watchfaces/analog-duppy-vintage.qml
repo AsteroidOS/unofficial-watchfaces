@@ -56,9 +56,7 @@ Item {
                     origin.y: height / 2
                     angle: index * 6
                 }
-
             }
-
         }
 
         Repeater {
@@ -106,13 +104,9 @@ Item {
                             position: 1
                             color: "#E1E6E8"
                         }
-
                     }
-
                 }
-
             }
-
         }
 
         Item {
@@ -150,11 +144,8 @@ Item {
                         origin.y: height / 2
                         angle: -90 + (index * 30)
                     }
-
                 }
-
             }
-
         }
 
         Item {
@@ -179,7 +170,6 @@ Item {
                     border.color: lowColor
                     opacity: !displayAmbient ? 1 - (index / 5) : 0.3
                 }
-
             }
 
             // Canvas retained intentionally: the arc angle formula produces a
@@ -210,7 +200,6 @@ Item {
                         ctx.closePath();
                     }
                 }
-
             }
 
             Text {
@@ -251,11 +240,8 @@ Item {
                         family: "Kumar One Outline"
                         styleName: "Bold"
                     }
-
                 }
-
             }
-
         }
 
         layer {
@@ -269,9 +255,7 @@ Item {
                 samples: 13
                 color: Qt.rgba(0, 0, 0, 0.7)
             }
-
         }
-
     }
 
     Item {
@@ -302,7 +286,6 @@ Item {
                 samples: 9
                 color: Qt.rgba(0, 0, 0, 0.4)
             }
-
         }
 
         Image {
@@ -326,9 +309,6 @@ Item {
                 samples: 9
                 color: Qt.rgba(0, 0, 0, 0.3)
             }
-
         }
-
     }
-
 }

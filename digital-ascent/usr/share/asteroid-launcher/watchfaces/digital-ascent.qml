@@ -62,7 +62,6 @@ Item {
                 weight: Font.DemiBold
                 pixelSize: parent.height * 0.4
             }
-
         }
 
         // MM — lighter weight, right edge locked to HH right edge
@@ -84,7 +83,6 @@ Item {
                 weight: Font.Light
                 pixelSize: parent.height * 0.19
             }
-
         }
 
         Text {
@@ -106,9 +104,7 @@ Item {
                 pixelSize: parent.height * 0.04
                 letterSpacing: parent.height * 0.0074
             }
-
         }
-
     }
 
     Connections {
@@ -126,5 +122,4 @@ Item {
         samples: 9
         color: "#80000000"
     }
-
 }

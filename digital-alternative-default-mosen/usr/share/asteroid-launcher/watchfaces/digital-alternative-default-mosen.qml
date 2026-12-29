@@ -40,7 +40,6 @@ Item {
             hour = hour % 12;
             if (hour == 0)
                 hour = 12;
-
         }
         hourCanvas.hour = hour;
         hourCanvas.requestPaint();
@@ -180,13 +179,12 @@ Item {
                 ctx.fillText(wallClock.time.toLocaleString(Qt.locale(), "dd"), width * 0.902, height * 0.612);
             }
         }
-
     }
 
     Connections {
         function onTimeChanged() {
             if (!visible)
-                return ;
+                return;
 
             var hour = wallClock.time.getHours();
             var minute = wallClock.time.getMinutes();
@@ -197,7 +195,6 @@ Item {
                 hour = hour % 12;
                 if (hour === 0)
                     hour = 12;
-
             }
             if (minuteCanvas.minute !== minute) {
                 minuteCanvas.minute = minute;
@@ -225,5 +222,4 @@ Item {
 
         target: wallClock
     }
-
 }

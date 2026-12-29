@@ -57,9 +57,7 @@ Item {
                 samples: 9
                 color: Qt.rgba(0, 0, 0, 1)
             }
-
         }
-
     }
 
     // faceBox constrained to maxSize square so all children using
@@ -92,9 +90,7 @@ Item {
                     origin.y: height / 2
                     angle: index * 6
                 }
-
             }
-
         }
 
         Repeater {
@@ -140,13 +136,9 @@ Item {
                             position: 1
                             color: "#ffdc73"
                         }
-
                     }
-
                 }
-
             }
-
         }
 
         Item {
@@ -191,9 +183,7 @@ Item {
                         sweepAngle: root.currentDayOfWeek / 7 * 360
                         moveToStart: true
                     }
-
                 }
-
             }
 
             Repeater {
@@ -224,9 +214,7 @@ Item {
                         origin.y: height / 2
                         angle: index * 52
                     }
-
                 }
-
             }
 
             Text {
@@ -245,9 +233,7 @@ Item {
                     family: "Noto Sans"
                     styleName: "Condensed"
                 }
-
             }
-
         }
 
         Item {
@@ -292,9 +278,7 @@ Item {
                         sweepAngle: root.currentMonth / 12 * 360
                         moveToStart: true
                     }
-
                 }
-
             }
 
             Repeater {
@@ -324,9 +308,7 @@ Item {
                         origin.y: height / 2
                         angle: index * 30
                     }
-
                 }
-
             }
 
             Text {
@@ -342,9 +324,7 @@ Item {
                     family: "Noto Sans"
                     styleName: "ExtraCondensed Medium"
                 }
-
             }
-
         }
 
         Item {
@@ -388,9 +368,7 @@ Item {
                         sweepAngle: batteryChargePercentage.percent / 100 * 360
                         moveToStart: true
                     }
-
                 }
-
             }
 
             Text {
@@ -427,11 +405,8 @@ Item {
                         family: "Noto Sans"
                         styleName: "Bold"
                     }
-
                 }
-
             }
-
         }
 
         layer {
@@ -445,9 +420,7 @@ Item {
                 samples: 13
                 color: Qt.rgba(0, 0, 0, 0.8)
             }
-
         }
-
     }
 
     Item {
@@ -478,7 +451,6 @@ Item {
                 samples: 9
                 color: Qt.rgba(0, 0, 0, 0.2)
             }
-
         }
 
         Image {
@@ -502,7 +474,6 @@ Item {
                 samples: 9
                 color: Qt.rgba(0, 0, 0, 0.3)
             }
-
         }
 
         Image {
@@ -518,9 +489,6 @@ Item {
                 origin.y: secondSVG.height / 2
                 angle: wallClock.time.getSeconds() * 6
             }
-
         }
-
     }
-
 }

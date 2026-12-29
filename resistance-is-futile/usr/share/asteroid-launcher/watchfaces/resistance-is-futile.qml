@@ -58,16 +58,13 @@ Item {
                         centerIn: parent
                         verticalCenterOffset: -parent.height * 0.005
                     }
-
                 }
-
             }
 
             MouseArea {
                 anchors.fill: parent
                 onPressAndHold: asteroidLogo.visible = !asteroidLogo.visible
             }
-
         }
 
         Text {
@@ -86,7 +83,6 @@ Item {
                 weight: Font.Thin
                 pixelSize: parent.height * 0.06
             }
-
         }
 
         Rectangle {
@@ -109,9 +105,7 @@ Item {
                     width: parent.width * 0.1
                     x: parent.width / 5 * index + parent.width / 10
                 }
-
             }
-
         }
 
         Text {
@@ -131,7 +125,6 @@ Item {
                 weight: Font.Bold
                 pixelSize: parent.height * 0.05
             }
-
         }
 
         Image {
@@ -154,7 +147,5 @@ Item {
                 }
             ]
         }
-
     }
-
 }
